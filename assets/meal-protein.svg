@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" fill="none">
+  <defs>
+    <radialGradient id="sageBg2" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#F2F7EE"/>
+      <stop offset="100%" stop-color="#E7EFE1"/>
+    </radialGradient>
+    <filter id="bowlShadow2" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#58705C" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <rect width="560" height="400" fill="url(#sageBg2)"/>
+  <circle cx="280" cy="200" r="175" stroke="#C5D6BA" stroke-width="1.5" stroke-dasharray="6 6"/>
+
+  <g filter="url(#bowlShadow2)">
+    <circle cx="280" cy="200" r="144" fill="#FFFFFF" stroke="#CFE0C4" stroke-width="4"/>
+    <circle cx="280" cy="200" r="126" fill="#E7EFE1"/>
+  </g>
+
+  <!-- Kale & Spinach -->
+  <g fill="#2E7D32">
+    <circle cx="215" cy="150" r="34"/>
+    <circle cx="195" cy="192" r="32"/>
+    <circle cx="242" cy="128" r="28"/>
+  </g>
+  <g fill="#43A047">
+    <circle cx="222" cy="158" r="24"/>
+    <circle cx="198" cy="186" r="20"/>
+    <circle cx="248" cy="136" r="20"/>
+  </g>
+
+  <!-- Spiced Chickpeas -->
+  <g fill="#FF9F43">
+    <circle cx="348" cy="145" r="11"/><circle cx="370" cy="162" r="11"/>
+    <circle cx="355" cy="182" r="10"/><circle cx="380" cy="188" r="11"/>
+    <circle cx="340" cy="205" r="11"/><circle cx="366" cy="215" r="10"/>
+    <circle cx="325" cy="165" r="10"/><circle cx="322" cy="135" r="10"/>
+  </g>
+  <g fill="#FF6B42">
+    <circle cx="350" cy="144" r="3"/><circle cx="372" cy="161" r="3"/>
+    <circle cx="378" cy="187" r="3"/><circle cx="342" cy="204" r="3"/>
+  </g>
+
+  <!-- Roasted Red Peppers -->
+  <g fill="#E53935">
+    <rect x="292" y="252" width="44" height="14" rx="7" transform="rotate(-18 292 252)"/>
+    <rect x="318" y="268" width="46" height="14" rx="7" transform="rotate(10 318 268)"/>
+    <rect x="275" y="278" width="40" height="13" rx="6.5" transform="rotate(-6 275 278)"/>
+  </g>
+
+  <!-- Paneer / Tofu Cubes -->
+  <g>
+    <rect x="234" y="176" width="38" height="36" rx="8" transform="rotate(-10 234 176)" fill="#FFFDF9" stroke="#FF8C42" stroke-width="3"/>
+    <rect x="278" y="168" width="38" height="36" rx="8" transform="rotate(14 278 168)" fill="#FFFDF9" stroke="#FF8C42" stroke-width="3"/>
+    <rect x="256" y="218" width="38" height="36" rx="8" transform="rotate(6 256 218)" fill="#FFFDF9" stroke="#FF8C42" stroke-width="3"/>
+    <rect x="212" y="220" width="34" height="34" rx="8" transform="rotate(-22 212 220)" fill="#FFFDF9" stroke="#FF8C42" stroke-width="3"/>
+  </g>
+
+  <path d="M210 205 C235 190 260 225 290 205 C315 188 335 215 352 198" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.92"/>
+</svg>

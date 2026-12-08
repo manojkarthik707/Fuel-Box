@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" fill="none">
+  <defs>
+    <radialGradient id="sageBg3" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#F2F7EE"/>
+      <stop offset="100%" stop-color="#E7EFE1"/>
+    </radialGradient>
+    <filter id="bowlShadow3" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#58705C" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <rect width="560" height="400" fill="url(#sageBg3)"/>
+  <circle cx="280" cy="200" r="175" stroke="#C5D6BA" stroke-width="1.5" stroke-dasharray="6 6"/>
+
+  <g filter="url(#bowlShadow3)">
+    <circle cx="280" cy="200" r="144" fill="#FFFFFF" stroke="#CFE0C4" stroke-width="4"/>
+    <circle cx="280" cy="200" r="126" fill="#F4F9F1"/>
+  </g>
+
+  <!-- Crisp Leafy Greens -->
+  <g fill="#43A047">
+    <circle cx="220" cy="180" r="44"/>
+    <circle cx="260" cy="145" r="40"/>
+    <circle cx="215" cy="230" r="38"/>
+    <circle cx="275" cy="255" r="42"/>
+  </g>
+  <g fill="#66BB6A">
+    <circle cx="230" cy="186" r="28"/>
+    <circle cx="265" cy="152" r="26"/>
+    <circle cx="228" cy="235" r="25"/>
+  </g>
+
+  <!-- Soft-Boiled Egg Halves -->
+  <g transform="translate(310,125)">
+    <ellipse cx="32" cy="26" rx="28" ry="22" fill="#FFFFFF" stroke="#DCE5D7" stroke-width="2"/>
+    <circle cx="32" cy="26" r="13" fill="#FFB300"/>
+  </g>
+  <g transform="translate(328,176)">
+    <ellipse cx="30" cy="24" rx="26" ry="20" fill="#FFFFFF" stroke="#DCE5D7" stroke-width="2"/>
+    <circle cx="30" cy="24" r="12" fill="#FFB300"/>
+  </g>
+
+  <!-- Lean Protein Strips -->
+  <g transform="translate(245,190) rotate(-14)">
+    <rect x="0" y="0" width="84" height="22" rx="11" fill="#FF9E6D"/>
+    <rect x="6" y="28" width="88" height="22" rx="11" fill="#FF7B4D"/>
+    <rect x="2" y="56" width="80" height="21" rx="10.5" fill="#FF9E6D"/>
+    <g stroke="#E04A2A" stroke-width="2.4" opacity="0.55">
+      <line x1="22" y1="3" x2="17" y2="19"/>
+      <line x1="48" y1="3" x2="43" y2="19"/>
+      <line x1="30" y1="31" x2="25" y2="47"/>
+      <line x1="56" y1="31" x2="51" y2="47"/>
+    </g>
+  </g>
+
+  <circle cx="192" cy="202" r="12" fill="#E53935"/>
+  <circle cx="212" cy="158" r="11" fill="#E53935"/>
+  <circle cx="332" cy="258" r="12" fill="#E53935"/>
+  <circle cx="296" cy="272" r="16" stroke="#FF8F00" stroke-width="6" fill="none"/>
+</svg>

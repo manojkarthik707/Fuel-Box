@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The FuelBox — Height, Weight, BMI &amp; Personalized Nutrition</title>
+  <link rel="icon" type="image/svg+xml" href="assets/fuelbox-icon.svg" />
+  <meta
+    name="description"
+    content="FuelBox calculates your height, weight, and BMI to guide daily food intake and dieting plans tailored to your body goals."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Dark Navbar -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="The FuelBox Home">
+        <img src="assets/fuelbox-icon.svg" alt="The FuelBox emblem" class="brand-emblem" />
+        <span class="brand-lockup">
+          <small>THE</small>
+          <strong>FUELBOX</strong>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main Navigation">
+        <a href="#top" class="active">Home</a>
+        <a href="#calculator">BMI Calc</a>
+        <a href="#architecture">Plans</a>
+        <a href="#architecture" data-jump-tab="overview">About Us</a>
+      </nav>
+
+      <div class="nav-right">
+        <button type="button" class="btn btn-dark-outline btn-sm editor-launch-btn" id="openEditorBtn">
+          &#9998; Edit Site
+        </button>
+        <a href="#calculator" class="btn btn-coral btn-sm">Calculate BMI</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 01. HERO + CHOOSE YOUR GOAL (Template 01 Theme) -->
+    <section class="hero-section">
+      <div class="hero-dark-zone">
+        <div class="coral-swoosh coral-swoosh-right" aria-hidden="true"></div>
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="tracked-eyebrow">HEIGHT &times; WEIGHT &times; BMI &times; NUTRITION</p>
+            <h1 class="hero-stack">
+              <span>TRACK.</span>
+              <span>CALCULATE.</span>
+              <span class="coral">FUEL RIGHT.</span>
+            </h1>
+            <p class="hero-desc">
+              Healthy, BMI-calibrated meal guidance tailored to your height, weight, and dieting
+              goals&mdash;all in one place.
+            </p>
+            <div class="hero-actions">
+              <a href="#calculator" class="btn btn-coral">
+                Calculate BMI <span aria-hidden="true">&rarr;</span>
+              </a>
+              <a href="#architecture" class="btn btn-dark-outline">How It Works</a>
+            </div>
+          </div>
+
+          <div class="hero-center-art">
+            <div class="hero-bowl-glow" aria-hidden="true"></div>
+            <img
+              src="assets/hero-bowl.svg"
+              alt="FuelBox high-protein balanced meal bowl"
+              class="hero-bowl-img"
+            />
+            <div class="hero-hud-chip">
+              <span class="hud-dot" aria-hidden="true"></span>
+              <div>
+                <strong>22.4 BMI &bull; Optimal</strong>
+                <small>2,180 kcal daily target</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Edge 4-Item Feature Rail -->
+          <aside class="hero-rail" aria-label="Core Features">
+            <a href="#calculator" class="rail-item">
+              <span class="rail-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <path d="M6 3v18M10 7H6M10 12H6M10 17H6M15 4h5v16h-5z"/>
+                </svg>
+              </span>
+              <span>Height &amp; Weight</span>
+            </a>
+            <a href="#calculator" class="rail-item">
+              <span class="rail-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M12 12l4-3M8 16h8"/>
+                </svg>
+              </span>
+              <span>BMI<br/>Calculator</span>
+            </a>
+            <a href="#calculator" class="rail-item">
+              <span class="rail-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <path d="M12 3c4 4 6 7 6 11a6 6 0 11-12 0c0-4 2-7 6-11z"/>
+                </svg>
+              </span>
+              <span>Dieting<br/>Plans</span>
+            </a>
+            <a href="#architecture" class="rail-item">
+              <span class="rail-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <path d="M3 12h4l3-7 4 14 3-7h4"/>
+                </svg>
+              </span>
+              <span>Track<br/>Progress</span>
+            </a>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Curved Coral Divider into Sage Sheet -->
+      <div class="hero-wave-wrap" aria-hidden="true">
+        <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+          <path d="M0,18 C360,88 1020,0 1440,64 L1440,90 L0,90 Z" fill="#FF6648" fill-opacity="0.32"/>
+          <path d="M0,42 C380,96 1060,18 1440,76 L1440,90 L0,90 Z" fill="#E7EFE1"/>
+        </svg>
+      </div>
+
+      <!-- Choose Your Goal 5-Card Strip -->
+      <div class="goal-strip-cream">
+        <div class="container">
+          <div class="goal-strip-head">
+            <h2>Choose Your Goal</h2>
+            <span class="goal-strip-sub">Select a dieting focus to preset the BMI &amp; calorie engine</span>
+          </div>
+
+          <div class="goal-cards-row">
+            <button type="button" class="goal-tile" data-hero-goal="gain">
+              <span class="tile-icon icon-coral" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <path d="M6 14a4 4 0 014-4h2l3-4 2 2-2 4h3a2 2 0 012 2v2a4 4 0 01-4 4H9a3 3 0 01-3-3v-3z"/>
+                </svg>
+              </span>
+              <strong>Muscle Gain</strong>
+              <small>Surplus +320 kcal</small>
+            </button>
+
+            <button type="button" class="goal-tile" data-hero-goal="lose">
+              <span class="tile-icon icon-amber" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <path d="M12 3s6 6.2 6 10.5a6 6 0 11-12 0C6 9.2 12 3 12 3z"/>
+                </svg>
+              </span>
+              <strong>Fat Loss</strong>
+              <small>Smart -400 kcal</small>
+            </button>
+
+            <button type="button" class="goal-tile" data-hero-goal="maintain">
+              <span class="tile-icon icon-lime" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>
+                </svg>
+              </span>
+              <strong>Stamina &amp; Tone</strong>
+              <small>High-protein fuel</small>
+            </button>
+
+            <button type="button" class="goal-tile" data-hero-goal="maintain">
+              <span class="tile-icon icon-green" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <path d="M12 21s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.5-7 10-7 10z"/>
+                </svg>
+              </span>
+              <strong>General Fitness</strong>
+              <small>Healthy BMI 18.5&ndash;24.9</small>
+            </button>
+
+            <button type="button" class="goal-tile" data-hero-goal="custom">
+              <span class="tile-icon icon-orange" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <rect x="5" y="3" width="14" height="18" rx="2"/>
+                  <path d="M9 8h6M9 12h6M9 16h4"/>
+                </svg>
+              </span>
+              <strong>Custom Plan</strong>
+              <small>Tailored to BMI</small>
+            </button>
+
+            <a href="#calculator" class="goal-next-arrow" aria-label="Jump to BMI calculator">
+              <span>&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. INTERACTIVE HEIGHT, WEIGHT & BMI CALCULATOR -->
+    <section class="calc-section" id="calculator">
+      <div class="calc-dark-banner">
+        <div class="container calc-banner-inner">
+          <div>
+            <p class="tracked-eyebrow">ANTHROPOMETRIC ENGINE</p>
+            <h2>Calculate Your<br/><span class="coral">Height, Weight &amp; BMI</span></h2>
+            <p class="banner-sub">
+              Enter your body measurements to compute BMI, healthy weight range, and tailored daily
+              dieting calories in real time.
+            </p>
+          </div>
+
+          <div class="unit-pill-control" role="group" aria-label="Unit System">
+            <span class="unit-pin" aria-hidden="true">&#9679;</span>
+            <button type="button" class="unit-btn active" data-unit="metric">Metric (cm / kg)</button>
+            <button type="button" class="unit-btn" data-unit="imperial">Imperial (ft&middot;in / lbs)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-cream-body">
+        <div class="container calc-grid">
+          <!-- Left Input Card -->
+          <div class="white-panel calc-input-panel">
+            <div class="panel-header-row">
+              <h3>Body Measurements &amp; Goal</h3>
+              <div class="preset-chips">
+                <button type="button" class="preset-chip" data-preset="cut">Fat Loss Preset</button>
+                <button type="button" class="preset-chip" data-preset="balanced">Balanced Preset</button>
+                <button type="button" class="preset-chip" data-preset="gain">Weight Gain Preset</button>
+              </div>
+            </div>
+
+            <!-- Unified Interactive Mannequin Height & Weight Marking Station -->
+            <div class="mannequin-weight-card" id="mannequinStation">
+              <div class="control-top">
+                <div>
+                  <label>Mark Your Height &amp; Weight on the Mannequin Scale</label>
+                  <span class="mannequin-hint">Click or drag either ruler beside the standing mannequin</span>
+                </div>
+                <div class="station-badges">
+                  <strong class="mannequin-badge badge-dark" id="heightReadoutBadge">175 cm</strong>
+                  <strong class="mannequin-badge" id="weightReadoutBadge">68.5 kg</strong>
+                </div>
+              </div>
+
+              <div class="mannequin-stage dual-stage" id="mannequinStage">
+                <!-- Left: Interactive Height Stadiometer Ruler -->
+                <div class="ruler-wrap">
+                  <span class="ruler-col-title">HEIGHT</span>
+                  <div
+                    class="weight-ruler-col height-ruler-col"
+                    id="heightRulerTrack"
+                    role="slider"
+                    tabindex="0"
+                    aria-label="Height Marking Stadiometer"
+                    aria-valuemin="130"
+                    aria-valuemax="220"
+                    aria-valuenow="175"
+                  >
+                    <div class="ruler-ticks" id="heightRulerTicks"></div>
+                    <div class="weight-marker-beam height-marker-beam" id="heightMarkerBeam" style="top: 50%;">
+                      <span class="beam-tag beam-tag-left" id="heightBeamTag">175 cm</span>
+                      <span class="beam-line"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Center: Standing Mannequin on Scale Platform -->
+                <div class="mannequin-figure-col">
+                  <svg viewBox="0 0 180 260" class="mannequin-svg" id="mannequinSvg" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="mannequinGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#DCE7D4"/>
+                        <stop offset="100%" stop-color="#B9CCB0"/>
+                      </linearGradient>
+                      <linearGradient id="scalePadGrad" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#D4E1CB"/>
+                        <stop offset="50%" stop-color="#E7EFE1"/>
+                        <stop offset="100%" stop-color="#D4E1CB"/>
+                      </linearGradient>
+                    </defs>
+
+                    <!-- Target Aura Ring -->
+                    <ellipse cx="90" cy="232" rx="68" ry="13" fill="rgba(255, 84, 54, 0.16)"/>
+
+                    <!-- Weighing Scale Platform -->
+                    <rect x="20" y="220" width="140" height="25" rx="8" fill="url(#scalePadGrad)" stroke="#FF5436" stroke-width="1.5"/>
+                    <rect x="36" y="225" width="108" height="15" rx="4" fill="#FFFFFF" stroke="#C3D3B8" stroke-width="1"/>
+                    <text x="90" y="235.5" text-anchor="middle" fill="#FF5436" font-family="Outfit, sans-serif" font-size="8.8" font-weight="800" id="scaleLcdText">175 CM &bull; 68.5 KG</text>
+
+                    <!-- Standing Mannequin Scaled from Feet (y=220) -->
+                    <g id="mannequinHeightGroup" transform="translate(90, 220) scale(1, 0.88)">
+                      <g transform="translate(0, -210)">
+                        <!-- Head Caliper Laser Line -->
+                        <line x1="-68" y1="10" x2="68" y2="10" stroke="#FF5436" stroke-opacity="0.6" stroke-width="1.5" stroke-dasharray="4 3"/>
+                        <circle cx="-68" cy="10" r="2.8" fill="#FF5436"/>
+
+                        <!-- Head & Neck -->
+                        <circle cx="0" cy="26" r="15" fill="url(#mannequinGrad)" stroke="#FF5436" stroke-opacity="0.7" stroke-width="1.5"/>
+                        <rect x="-5" y="40" width="10" height="10" rx="4" fill="#C4D5BA"/>
+
+                        <!-- Arms -->
+                        <path id="mannequinLeftArm" d="M-24 54 C-34 62 -36 96 -34 126 C-33 132 -25 132 -24 125 L-21 76 Z" fill="url(#mannequinGrad)" stroke="#7C9482" stroke-width="1"/>
+                        <path id="mannequinRightArm" d="M24 54 C34 62 36 96 34 126 C33 132 25 132 24 125 L21 76 Z" fill="url(#mannequinGrad)" stroke="#7C9482" stroke-width="1"/>
+
+                        <!-- Torso -->
+                        <g id="mannequinTorsoGroup">
+                          <path d="M-24 52 C-24 47 24 47 24 52 L20 118 C20 124 -20 124 -20 118 Z" fill="url(#mannequinGrad)" stroke="#FF5436" stroke-opacity="0.7" stroke-width="1.5"/>
+                          <line x1="-13" y1="74" x2="13" y2="74" stroke="#FF5436" stroke-opacity="0.45" stroke-width="1.5" stroke-linecap="round"/>
+                          <circle cx="0" cy="92" r="3" fill="#FF5436" opacity="0.85"/>
+                        </g>
+
+                        <!-- Pelvis & Standing Legs -->
+                        <path d="M-20 117 L20 117 L18 134 L-18 134 Z" fill="#C4D5BA" stroke="#7C9482" stroke-width="1"/>
+                        <path d="M-17 132 L-4 132 L-7 208 L-17 208 Z" fill="url(#mannequinGrad)" stroke="#7C9482" stroke-width="1"/>
+                        <ellipse cx="-12" cy="209" rx="9" ry="4" fill="#A6BC9B"/>
+                        <path d="M4 132 L17 132 L17 208 L7 208 Z" fill="url(#mannequinGrad)" stroke="#7C9482" stroke-width="1"/>
+                        <ellipse cx="12" cy="209" rx="9" ry="4" fill="#A6BC9B"/>
+                      </g>
+                    </g>
+                  </svg>
+                  <span class="mannequin-status-caption" id="mannequinCaption">Balanced Frame</span>
+                </div>
+
+                <!-- Right: Interactive Weight Scale Ruler -->
+                <div class="ruler-wrap">
+                  <span class="ruler-col-title">WEIGHT</span>
+                  <div
+                    class="weight-ruler-col"
+                    id="weightRulerTrack"
+                    role="slider"
+                    tabindex="0"
+                    aria-label="Weight Marking Scale"
+                    aria-valuemin="35"
+                    aria-valuemax="160"
+                    aria-valuenow="68.5"
+                  >
+                    <div class="ruler-ticks" id="rulerTicks"></div>
+                    <div class="weight-marker-beam" id="weightMarkerBeam" style="top: 73%;">
+                      <span class="beam-line"></span>
+                      <span class="beam-tag" id="beamTag">68.5 kg</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Dual Fine-Tune Steppers (Height + Weight) -->
+              <div class="dual-steppers-grid">
+                <div>
+                  <span class="stepper-mini-label">Height</span>
+                  <div id="metricFields" class="weight-stepper-bar">
+                    <button type="button" class="step-btn" id="heightMinusBtn" aria-label="Decrease height">&minus;</button>
+                    <div class="direct-weight-wrap">
+                      <input type="number" id="heightCm" min="100" max="240" value="175" />
+                      <span>cm</span>
+                    </div>
+                    <button type="button" class="step-btn" id="heightPlusBtn" aria-label="Increase height">+</button>
+                  </div>
+                  <div id="imperialFields" class="imp-split hidden">
+                    <div>
+                      <small>Feet</small>
+                      <input type="number" id="heightFt" min="4" max="7" value="5" />
+                    </div>
+                    <div>
+                      <small>Inches</small>
+                      <input type="number" id="heightIn" min="0" max="11" value="9" />
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <span class="stepper-mini-label">Weight</span>
+                  <div class="weight-stepper-bar">
+                    <button type="button" class="step-btn" id="weightMinusBtn" aria-label="Decrease weight">&minus;</button>
+                    <div class="direct-weight-wrap">
+                      <input type="number" id="weightDirectInput" min="30" max="220" step="0.5" value="68.5" />
+                      <span id="weightUnitSuffix">kg</span>
+                    </div>
+                    <button type="button" class="step-btn" id="weightPlusBtn" aria-label="Increase weight">+</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tri-inputs">
+              <div class="control-box compact">
+                <label for="ageInput">Age (yrs)</label>
+                <input type="number" id="ageInput" min="14" max="90" value="24" />
+              </div>
+              <div class="control-box compact">
+                <label for="sexSelect">Sex</label>
+                <select id="sexSelect">
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                </select>
+              </div>
+              <div class="control-box compact">
+                <label for="activitySelect">Activity</label>
+                <select id="activitySelect">
+                  <option value="1.2">Sedentary</option>
+                  <option value="1.375">Light (1&ndash;3d/wk)</option>
+                  <option value="1.55" selected>Moderate (3&ndash;5d/wk)</option>
+                  <option value="1.725">Active (6&ndash;7d/wk)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="goal-radio-wrap">
+              <span class="sub-label">Dieting Objective</span>
+              <div class="goal-radio-row">
+                <button type="button" class="goal-btn" data-goal="lose">Fat Loss / Cut</button>
+                <button type="button" class="goal-btn active" data-goal="maintain">Maintain Balance</button>
+                <button type="button" class="goal-btn" data-goal="gain">Weight Gain</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Output Stack -->
+          <div class="calc-right-stack" aria-live="polite">
+            <div class="white-panel bmi-result-card">
+              <div class="bmi-res-top">
+                <div>
+                  <span class="sub-label">YOUR BODY MASS INDEX</span>
+                  <div class="bmi-score-line">
+                    <span class="bmi-big-num" id="outBmi">22.4</span>
+                    <span class="bmi-status-pill status-healthy" id="outCategory">Healthy Weight</span>
+                  </div>
+                  <p class="healthy-span">
+                    Healthy range for your height: <strong id="outHealthyRange">56.7 kg &ndash; 76.3 kg</strong>
+                  </p>
+                </div>
+                <div class="bmr-chip">
+                  <span>Base BMR</span>
+                  <strong id="outBmr">1,663 kcal</strong>
+                </div>
+              </div>
+
+              <!-- 4-Zone Spectrum Bar -->
+              <div class="spectrum-wrap">
+                <div class="spectrum-bar">
+                  <div class="seg seg-under"></div>
+                  <div class="seg seg-normal"></div>
+                  <div class="seg seg-over"></div>
+                  <div class="seg seg-obese"></div>
+                  <div class="spectrum-pin" id="gaugeMarker" style="left: 41%;"></div>
+                </div>
+                <div class="spectrum-ticks">
+                  <span>15</span><span>18.5</span><span>25</span><span>30</span><span>40+</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Coral Gradient FuelBox Benefit-Style Summary Card (Template 04 motif) -->
+            <div class="coral-benefit-card">
+              <div class="benefit-left">
+                <span class="benefit-badge">FUELBOX DIET TARGET</span>
+                <div class="benefit-kcal">
+                  <strong id="outCalories">2,265</strong>
+                  <span>kcal / day</span>
+                </div>
+                <p id="outCalNote">Aligned with maintenance energy (TDEE)</p>
+                <div class="benefit-macros">
+                  <span>Protein: <strong id="outProtein">136 g</strong></span>
+                  <span>Carbs: <strong id="outCarbs">260 g</strong></span>
+                  <span>Fats: <strong id="outFats">75 g</strong></span>
+                  <span>Water: <strong id="outWater">2.4 L</strong></span>
+                </div>
+              </div>
+              <div class="benefit-right">
+                <img src="assets/meal-balanced.svg" alt="Recommended FuelBox meal" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. PROJECT INFO & SYSTEM ARCHITECTURE (Template 04 Tabbed Overview Theme) -->
+    <section class="arch-section" id="architecture">
+      <div class="container">
+        <div class="arch-tab-bar" role="tablist" aria-label="Project Information Sections">
+          <button type="button" class="arch-tab active" data-arch="overview" role="tab" aria-selected="true">Overview</button>
+          <button type="button" class="arch-tab" data-arch="formula" role="tab" aria-selected="false">BMI &amp; Weight Logic</button>
+          <button type="button" class="arch-tab" data-arch="dieting" role="tab" aria-selected="false">Dieting &amp; Food Guide</button>
+          <button type="button" class="arch-tab" data-arch="modules" role="tab" aria-selected="false">Project Modules</button>
+        </div>
+
+        <div class="white-panel arch-content-card" id="archContent">
+          <!-- Updated dynamically + default content -->
+          <div class="arch-split">
+            <div>
+              <span class="coral-eyebrow">ABOUT THE PROJECT</span>
+              <h3>How FuelBox Turns Body Metrics Into Smarter Everyday Eating</h3>
+              <p>
+                FuelBox is designed as a practical personal nutrition assistant. Instead of forcing
+                everyone onto the same generic diet chart, it takes two foundational measurements&mdash;your
+                <strong>height</strong> and <strong>weight</strong>&mdash;calculates your <strong>BMI</strong>,
+                and translates that into daily calorie budgets and real food choices.
+              </p>
+            </div>
+            <div class="arch-highlights">
+              <div class="arch-point">
+                <strong>01. Accurate Baseline</strong>
+                <span>Height determines your healthy weight corridor while weight establishes current energy demand.</span>
+              </div>
+              <div class="arch-point">
+                <strong>02. Safe Dieting Ranges</strong>
+                <span>Prevents extreme crash-dieting by anchoring deficits and surpluses to BMR &amp; TDEE floors.</span>
+              </div>
+              <div class="arch-point">
+                <strong>03. Practical Food Pairing</strong>
+                <span>Pairs every BMI zone with clear meal bowls, protein counts, and portion guidance.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5-Icon Feature Strip (Template 04 Bottom Strip) -->
+        <div class="five-feature-strip">
+          <div class="feat-tile">
+            <span class="feat-ico" aria-hidden="true">&#9878;</span>
+            <strong>Height &amp; Weight</strong>
+            <small>cm/kg &amp; ft&middot;in/lbs</small>
+          </div>
+          <div class="feat-tile">
+            <span class="feat-ico" aria-hidden="true">&#9678;</span>
+            <strong>WHO BMI Zones</strong>
+            <small>4 clear ranges</small>
+          </div>
+          <div class="feat-tile">
+            <span class="feat-ico" aria-hidden="true">&#9889;</span>
+            <strong>Mifflin-St Jeor</strong>
+            <small>BMR + TDEE math</small>
+          </div>
+          <div class="feat-tile">
+            <span class="feat-ico" aria-hidden="true">&#9733;</span>
+            <strong>Macro Balance</strong>
+            <small>Protein / Carb / Fat</small>
+          </div>
+          <div class="feat-tile">
+            <span class="feat-ico" aria-hidden="true">&#10004;</span>
+            <strong>Diet Guardrails</strong>
+            <small>Safe calorie floors</small>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="#top" class="brand" aria-label="The FuelBox Home">
+        <img src="assets/fuelbox-icon.svg" alt="The FuelBox emblem" class="brand-emblem" />
+        <span class="brand-lockup">
+          <small>THE</small>
+          <strong>FUELBOX</strong>
+        </span>
+      </a>
+      <div class="footer-links">
+        <a href="#top">Home</a>
+        <a href="#calculator">BMI Calculator</a>
+        <a href="#architecture">Project Info</a>
+      </div>
+      <p class="footer-note">FuelBox &bull; Height, Weight, BMI &amp; Personalized Nutrition Project</p>
+    </div>
+  </footer>
+
+  <!-- Floating Quick-Launch Editor Button (for mobile & scrolled view) -->
+  <button type="button" class="editor-fab" id="editorFab" aria-label="Open Website Editor">
+    <span>&#9998;</span> Edit Website
+  </button>
+
+  <!-- In-Page Visual Editor App Drawer -->
+  <aside class="editor-drawer" id="editorDrawer" aria-label="FuelBox Visual Editor" aria-hidden="true">
+    <div class="editor-head">
+      <div>
+        <span class="editor-kicker">LIVE SITE STUDIO</span>
+        <h3>FuelBox Editor</h3>
+      </div>
+      <div class="editor-head-actions">
+        <span class="editor-save-pill" id="editorSaveStatus">Ready</span>
+        <button type="button" class="editor-close-btn" id="closeEditorBtn" aria-label="Close Editor">&times;</button>
+      </div>
+    </div>
+
+    <div class="editor-tabs" role="tablist">
+      <button type="button" class="editor-tab active" data-ed-tab="text">Text</button>
+      <button type="button" class="editor-tab" data-ed-tab="theme">Theme</button>
+      <button type="button" class="editor-tab" data-ed-tab="export">Save</button>
+    </div>
+
+    <div class="editor-body">
+      <!-- TAB 1: TEXT & CONTENT -->
+      <div class="editor-pane active" data-ed-pane="text">
+        <label class="editor-switch-row">
+          <div>
+            <strong>Click-to-Edit on Page</strong>
+            <small>Click any heading, text, or button on the site to edit directly</small>
+          </div>
+          <input type="checkbox" id="toggleInlineEdit" checked />
+        </label>
+
+        <div class="editor-field-group">
+          <label for="edEyebrow">Hero Eyebrow</label>
+          <input type="text" id="edEyebrow" />
+        </div>
+        <div class="editor-field-group">
+          <label for="edHero1">Hero Headline Line 1</label>
+          <input type="text" id="edHero1" />
+        </div>
+        <div class="editor-field-group">
+          <label for="edHero2">Hero Headline Line 2</label>
+          <input type="text" id="edHero2" />
+        </div>
+        <div class="editor-field-group">
+          <label for="edHero3">Hero Headline Accent Line</label>
+          <input type="text" id="edHero3" />
+        </div>
+        <div class="editor-field-group">
+          <label for="edHeroDesc">Hero Description</label>
+          <textarea id="edHeroDesc" rows="3"></textarea>
+        </div>
+        <div class="editor-field-group">
+          <label for="edHeroCta">Primary Button Text</label>
+          <input type="text" id="edHeroCta" />
+        </div>
+      </div>
+
+      <!-- TAB 2: THEME & COLORS -->
+      <div class="editor-pane" data-ed-pane="theme">
+        <div class="editor-presets">
+          <span class="editor-subhead">1-Click Palettes</span>
+          <div class="editor-preset-grid">
+            <button type="button" class="ed-preset-btn" data-theme-preset="sage">Sage Mint</button>
+            <button type="button" class="ed-preset-btn" data-theme-preset="cream">Warm Cream</button>
+            <button type="button" class="ed-preset-btn" data-theme-preset="sky">Sky Mist</button>
+            <button type="button" class="ed-preset-btn" data-theme-preset="sand">Soft Sand</button>
+          </div>
+        </div>
+
+        <span class="editor-subhead">Custom Colors</span>
+        <div class="editor-color-grid">
+          <label class="ed-color-item">
+            <span>Main Background</span>
+            <input type="color" data-css-var="--bg-sage" value="#e7efe1" />
+          </label>
+          <label class="ed-color-item">
+            <span>Banner Shade</span>
+            <input type="color" data-css-var="--bg-sage-deep" value="#d8e4cf" />
+          </label>
+          <label class="ed-color-item">
+            <span>Card Surface</span>
+            <input type="color" data-css-var="--bg-white" value="#ffffff" />
+          </label>
+          <label class="ed-color-item">
+            <span>Primary Accent</span>
+            <input type="color" data-css-var="--coral" value="#ff5436" />
+          </label>
+          <label class="ed-color-item">
+            <span>Heading Text</span>
+            <input type="color" data-css-var="--text-dark" value="#1e2a22" />
+          </label>
+          <label class="ed-color-item">
+            <span>Muted Text</span>
+            <input type="color" data-css-var="--text-muted" value="#506055" />
+          </label>
+        </div>
+      </div>
+
+      <!-- TAB 3: SAVE & EXPORT -->
+      <div class="editor-pane" data-ed-pane="export">
+        <p class="ed-export-note">
+          All text and color changes auto-save in your browser so reloading keeps your edits.
+          Export or download files anytime below.
+        </p>
+        <div class="ed-export-stack">
+          <button type="button" class="btn btn-coral btn-sm" id="edDownloadHtmlBtn">
+            Download Updated HTML
+          </button>
+          <button type="button" class="btn btn-dark-outline btn-sm" id="edExportJsonBtn">
+            Export Edits (.json)
+          </button>
+          <label class="btn btn-dark-outline btn-sm ed-import-label">
+            Import Edits (.json)
+            <input type="file" id="edImportJsonInput" accept="application/json" hidden />
+          </label>
+          <button type="button" class="btn-reset-filters" id="edResetAllBtn">
+            Reset Website to Defaults
+          </button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+  <script src="editor.js"></script>
+</body>
+</html>

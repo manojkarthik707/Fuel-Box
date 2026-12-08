@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" fill="none">
+  <defs>
+    <radialGradient id="bgGlow" cx="55%" cy="48%" r="55%">
+      <stop offset="0%" stop-color="#FF5C1A" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#E7EFE1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="plateGrad" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#D5E2CC"/>
+    </radialGradient>
+    <radialGradient id="bowlInner" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#F6FAF3"/>
+      <stop offset="100%" stop-color="#E7EFE1"/>
+    </radialGradient>
+    <linearGradient id="chickenGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF9E6D"/>
+      <stop offset="100%" stop-color="#FF6B42"/>
+    </linearGradient>
+    <linearGradient id="sweetPot" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF9B54"/>
+      <stop offset="100%" stop-color="#FF5436"/>
+    </linearGradient>
+    <linearGradient id="avoGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9BE15D"/>
+      <stop offset="100%" stop-color="#48A842"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#58705C" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="480" fill="#E7EFE1"/>
+  <rect width="640" height="480" fill="url(#bgGlow)"/>
+
+  <g stroke="#7C9482" stroke-opacity="0.18" stroke-width="1.2">
+    <circle cx="330" cy="240" r="205"/>
+    <circle cx="330" cy="240" r="235" stroke-dasharray="6 8"/>
+  </g>
+
+  <g filter="url(#softShadow)">
+    <circle cx="330" cy="242" r="172" fill="url(#plateGrad)" stroke="#C2D4B7" stroke-width="3"/>
+    <circle cx="330" cy="242" r="146" fill="url(#bowlInner)" stroke="#FF5C1A" stroke-opacity="0.24" stroke-width="1.5"/>
+  </g>
+
+  <!-- Quinoa & Grain Base -->
+  <g opacity="0.95">
+    <path d="M210 245 C210 315 268 370 335 370 L335 245 Z" fill="#D4E2CA"/>
+    <g fill="#F4D39E">
+      <circle cx="242" cy="272" r="4.5"/><circle cx="258" cy="285" r="4"/><circle cx="274" cy="270" r="5"/>
+      <circle cx="265" cy="304" r="4.5"/><circle cx="288" cy="292" r="4"/><circle cx="305" cy="275" r="4.5"/>
+      <circle cx="292" cy="322" r="5"/><circle cx="315" cy="308" r="4"/><circle cx="322" cy="336" r="4.5"/>
+      <circle cx="250" cy="322" r="4"/><circle cx="275" cy="342" r="4.5"/><circle cx="304" cy="348" r="4"/>
+      <circle cx="228" cy="294" r="4"/><circle cx="320" cy="260" r="3.8"/>
+    </g>
+    <g fill="#9BB58E">
+      <circle cx="250" cy="266" r="3"/><circle cx="280" cy="282" r="3"/><circle cx="298" cy="312" r="3.2"/>
+      <circle cx="264" cy="330" r="3"/><circle cx="310" cy="292" r="3"/>
+    </g>
+  </g>
+
+  <!-- Steamed Broccoli Florets -->
+  <g>
+    <g transform="translate(222,162)">
+      <circle cx="24" cy="24" r="18" fill="#2E7D32"/>
+      <circle cx="14" cy="18" r="13" fill="#43A047"/>
+      <circle cx="34" cy="18" r="14" fill="#388E3C"/>
+      <circle cx="24" cy="10" r="12" fill="#66BB6A"/>
+    </g>
+    <g transform="translate(268,125)">
+      <circle cx="22" cy="22" r="16" fill="#256D29"/>
+      <circle cx="14" cy="14" r="11" fill="#4CAF50"/>
+      <circle cx="30" cy="16" r="12" fill="#43A047"/>
+      <circle cx="22" cy="8" r="10" fill="#81C784"/>
+    </g>
+    <g transform="translate(198,204)">
+      <circle cx="20" cy="20" r="15" fill="#2E7D32"/>
+      <circle cx="12" cy="14" r="11" fill="#4CAF50"/>
+      <circle cx="26" cy="14" r="11" fill="#66BB6A"/>
+    </g>
+  </g>
+
+  <!-- Roasted Sweet Potato Cubes -->
+  <g>
+    <rect x="355" y="275" width="32" height="28" rx="7" transform="rotate(-12 355 275)" fill="url(#sweetPot)"/>
+    <rect x="394" y="262" width="30" height="28" rx="7" transform="rotate(14 394 262)" fill="url(#sweetPot)"/>
+    <rect x="372" y="314" width="31" height="27" rx="7" transform="rotate(6 372 314)" fill="#FF6E4A"/>
+    <rect x="415" y="295" width="28" height="26" rx="7" transform="rotate(-18 415 295)" fill="url(#sweetPot)"/>
+    <rect x="338" y="318" width="26" height="24" rx="6" transform="rotate(22 338 318)" fill="#FF8C42"/>
+  </g>
+
+  <!-- Sliced Avocado Fan -->
+  <g transform="translate(396,170) rotate(12)">
+    <path d="M0 24 C18 0 58 0 70 22 C54 34 18 36 0 24Z" fill="#2E7D32"/>
+    <path d="M4 22 C20 3 54 4 64 21 C50 31 20 32 4 22Z" fill="url(#avoGrad)"/>
+    <path d="M8 42 C26 18 66 18 78 40 C62 52 26 54 8 42Z" fill="#2E7D32"/>
+    <path d="M12 40 C28 21 62 22 72 39 C58 49 28 50 12 40Z" fill="url(#avoGrad)"/>
+    <path d="M14 60 C32 36 72 36 84 58 C68 70 32 72 14 60Z" fill="#2E7D32"/>
+    <path d="M18 58 C34 39 68 40 78 57 C64 67 34 68 18 58Z" fill="url(#avoGrad)"/>
+  </g>
+
+  <!-- Grilled Protein Strips -->
+  <g transform="translate(298,142) rotate(-18)">
+    <rect x="0" y="0" width="92" height="24" rx="12" fill="url(#chickenGrad)"/>
+    <rect x="8" y="28" width="96" height="24" rx="12" fill="url(#chickenGrad)"/>
+    <rect x="4" y="56" width="90" height="23" rx="11.5" fill="url(#chickenGrad)"/>
+    <rect x="12" y="83" width="76" height="21" rx="10.5" fill="url(#chickenGrad)"/>
+    <g stroke="#E04A2A" stroke-width="2.8" stroke-linecap="round" opacity="0.6">
+      <line x1="22" y1="3" x2="16" y2="21"/>
+      <line x1="46" y1="3" x2="40" y2="21"/>
+      <line x1="70" y1="3" x2="64" y2="21"/>
+      <line x1="30" y1="31" x2="24" y2="49"/>
+      <line x1="56" y1="31" x2="50" y2="49"/>
+      <line x1="80" y1="31" x2="74" y2="49"/>
+      <line x1="24" y1="59" x2="18" y2="76"/>
+      <line x1="50" y1="59" x2="44" y2="76"/>
+      <line x1="74" y1="59" x2="68" y2="76"/>
+      <line x1="34" y1="86" x2="28" y2="101"/>
+      <line x1="60" y1="86" x2="54" y2="101"/>
+    </g>
+  </g>
+
+  <!-- Cherry Tomatoes -->
+  <g>
+    <circle cx="255" cy="232" r="14" fill="#E53935"/>
+    <circle cx="251" cy="227" r="4" fill="#FF8A80" opacity="0.7"/>
+    <circle cx="282" cy="248" r="12" fill="#D32F2F"/>
+    <circle cx="278" cy="244" r="3.5" fill="#FF8A80" opacity="0.7"/>
+    <circle cx="348" cy="245" r="11" fill="#E53935"/>
+    <circle cx="345" cy="241" r="3" fill="#FF8A80" opacity="0.7"/>
+  </g>
+
+  <!-- Sesame Garnish -->
+  <g fill="#FFFFFF" opacity="0.9">
+    <ellipse cx="340" cy="175" rx="3" ry="1.5" transform="rotate(30 340 175)"/>
+    <ellipse cx="362" cy="195" rx="3" ry="1.5" transform="rotate(-20 362 195)"/>
+    <ellipse cx="330" cy="212" rx="3" ry="1.5" transform="rotate(45 330 212)"/>
+    <ellipse cx="426" cy="218" rx="3" ry="1.5" transform="rotate(-35 426 218)"/>
+    <ellipse cx="385" cy="285" rx="3" ry="1.5" transform="rotate(15 385 285)"/>
+  </g>
+</svg>
