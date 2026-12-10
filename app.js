@@ -642,6 +642,42 @@
     });
   });
 
+  // ---------------- Maps App Picker Modal ----------------
+  const openMapsBtn = document.getElementById("openMapsBtn");
+  const mapsModal = document.getElementById("mapsModal");
+  const closeMapsBtn = document.getElementById("closeMapsBtn");
+
+  function closeMapsModal() {
+    if (!mapsModal) return;
+    mapsModal.classList.remove("is-open");
+    mapsModal.hidden = true;
+    mapsModal.setAttribute("aria-hidden", "true");
+  }
+
+  if (openMapsBtn && mapsModal) {
+    openMapsBtn.addEventListener("click", () => {
+      mapsModal.hidden = false;
+      mapsModal.classList.add("is-open");
+      mapsModal.setAttribute("aria-hidden", "false");
+    });
+
+    if (closeMapsBtn) {
+      closeMapsBtn.addEventListener("click", closeMapsModal);
+    }
+
+    mapsModal.addEventListener("click", (e) => {
+      if (e.target === mapsModal) closeMapsModal();
+    });
+
+    mapsModal.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", closeMapsModal);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !mapsModal.hidden) closeMapsModal();
+    });
+  }
+
   // Initial Render
   buildRulerTicks();
   syncMetricInputs();

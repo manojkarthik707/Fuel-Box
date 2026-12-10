@@ -654,17 +654,19 @@
             <a href="tel:+917810029931">+91 7810029931</a>
           </li>
           <li class="footer-address-item">
-            <span class="footer-ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path d="M12 21s-6-5.6-6-10a6 6 0 1112 0c0 4.4-6 10-6 10z"/>
-                <circle cx="12" cy="11" r="2.2"/>
-              </svg>
-            </span>
-            <span>
-              The Fuel Box<br/>
-              14 A2, Masakalipalayam Road, Metha Layout,<br/>
-              Peelamedu, Coimbatore &ndash; 641004
-            </span>
+            <button type="button" class="footer-address-btn" id="openMapsBtn" aria-label="Open address in Google Maps or Apple Maps">
+              <span class="footer-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 21s-6-5.6-6-10a6 6 0 1112 0c0 4.4-6 10-6 10z"/>
+                  <circle cx="12" cy="11" r="2.2"/>
+                </svg>
+              </span>
+              <span>
+                The Fuel Box<br/>
+                14 A2, Masakalipalayam Road, Metha Layout,<br/>
+                Peelamedu, Coimbatore &ndash; 641004
+              </span>
+            </button>
           </li>
         </ul>
       </div>
@@ -711,6 +713,61 @@
       </div>
     </div>
   </footer>
+
+  <!-- Choose Maps App Modal -->
+  <div class="maps-modal-backdrop" id="mapsModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="mapsModalTitle">
+    <div class="maps-modal-card">
+      <div class="maps-modal-head">
+        <div>
+          <span class="coral-eyebrow">OPEN LOCATION</span>
+          <h3 id="mapsModalTitle">Choose Your Maps App</h3>
+        </div>
+        <button type="button" class="editor-close-btn" id="closeMapsBtn" aria-label="Close Maps Selector">&times;</button>
+      </div>
+      <p class="maps-modal-addr">
+        The Fuel Box, 14 A2, Masakalipalayam Road, Metha Layout, Peelamedu, Coimbatore &ndash; 641004
+      </p>
+      <div class="maps-options-grid">
+        <a
+          href="https://www.google.com/maps/search/?api=1&amp;query=The+Fuel+Box%2C+14+A2%2C+Masakalipalayam+Road%2C+Metha+Layout%2C+Peelamedu%2C+Coimbatore+641004"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="map-option-btn map-google"
+        >
+          <span class="map-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M12 21s-6-5.6-6-10a6 6 0 1112 0c0 4.4-6 10-6 10z"/>
+              <circle cx="12" cy="11" r="2.4"/>
+            </svg>
+          </span>
+          <div>
+            <strong>Google Maps</strong>
+            <small>Open directions in Google Maps</small>
+          </div>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+
+        <a
+          href="https://maps.apple.com/?q=The+Fuel+Box%2C+14+A2%2C+Masakalipalayam+Road%2C+Metha+Layout%2C+Peelamedu%2C+Coimbatore+641004"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="map-option-btn map-apple"
+        >
+          <span class="map-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <circle cx="12" cy="12" r="9"/>
+              <polygon points="15.5,8.5 13.5,13.5 8.5,15.5 10.5,10.5" fill="currentColor" stroke="none"/>
+            </svg>
+          </span>
+          <div>
+            <strong>Apple Maps</strong>
+            <small>Open location in Apple Maps</small>
+          </div>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </div>
 
   <!-- Floating Quick-Launch Editor Button (for mobile & scrolled view) -->
   <button type="button" class="editor-fab" id="editorFab" aria-label="Open Website Editor">

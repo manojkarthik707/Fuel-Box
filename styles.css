@@ -1949,6 +1949,135 @@ a {
   height: 18px;
 }
 
+.footer-address-btn {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.18s ease;
+}
+
+.footer-address-btn:hover,
+.footer-address-btn:hover .footer-ico {
+  color: var(--coral);
+}
+
+.address-map-hint {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--coral);
+}
+
+/* ---------------- Choose Maps Modal ---------------- */
+.maps-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background: rgba(20, 30, 23, 0.45);
+  backdrop-filter: blur(5px);
+  display: none;
+  place-items: center;
+  padding: 1.25rem;
+}
+
+.maps-modal-backdrop.is-open {
+  display: grid;
+}
+
+.maps-modal-card {
+  width: min(440px, 100%);
+  background: #ffffff;
+  border: 1px solid var(--border-sage);
+  border-radius: var(--radius-lg);
+  padding: 1.45rem;
+  box-shadow: 0 24px 60px rgba(20, 30, 23, 0.22);
+}
+
+.maps-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.6rem;
+}
+
+.maps-modal-head h3 {
+  font-size: 1.32rem;
+}
+
+.maps-modal-addr {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  background: var(--bg-sage);
+  border: 1px solid var(--border-sage);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.85rem;
+  margin-bottom: 1.1rem;
+}
+
+.maps-options-grid {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.map-option-btn {
+  display: grid;
+  grid-template-columns: 42px 1fr auto;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-sage-soft);
+  border: 1px solid var(--border-sage);
+  color: var(--text-dark);
+  transition: transform 0.16s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.map-option-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--coral);
+  background: #ffffff;
+}
+
+.map-ico {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: #ffffff;
+  border: 1px solid var(--border-sage);
+  color: var(--coral);
+}
+
+.map-ico svg {
+  width: 21px;
+  height: 21px;
+}
+
+.map-option-btn strong {
+  display: block;
+  font-family: "Outfit", sans-serif;
+  font-size: 1rem;
+}
+
+.map-option-btn small {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
 /* ---------------- In-Page Live Editor App ---------------- */
 .editor-fab {
   position: fixed;
