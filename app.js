@@ -642,6 +642,76 @@
     });
   });
 
+  // Quick Links Policy Modal
+  const policyModal = document.getElementById("policyModal");
+  const policyModalTitle = document.getElementById("policyModalTitle");
+  const policyModalBody = document.getElementById("policyModalBody");
+  const closePolicyModalBtn = document.getElementById("closePolicyModalBtn");
+
+  const POLICIES = {
+    terms: {
+      title: "Terms & Conditions",
+      paragraphs: [
+        "By accessing The FuelBox website and nutrition planning tools, you agree to use calorie, BMI, and macro estimates for general wellness guidance only.",
+        "Meal plans and subscription orders are prepared fresh according to your selected fitness goal and schedule. Please consult a qualified healthcare professional for medical nutrition therapy.",
+      ],
+    },
+    refund: {
+      title: "Refund Policy",
+      paragraphs: [
+        "Orders cancelled at least 12 hours before the scheduled kitchen prep window are eligible for a full refund or wallet credit.",
+        "For damaged, missing, or incorrect deliveries, contact support@thefuelbox.in or +91 7810029931 within 24 hours of delivery for resolution.",
+      ],
+    },
+    privacy: {
+      title: "Privacy Policy",
+      paragraphs: [
+        "Your height, weight, BMI, and nutrition preferences entered in the calculator remain in your browser session unless explicitly submitted for an order.",
+        "Contact details shared with The FuelBox support are used strictly for order coordination and customer assistance.",
+      ],
+    },
+    delivery: {
+      title: "Delivery Policy",
+      paragraphs: [
+        "Fresh fitness-first meals are dispatched daily from our Coimbatore kitchen across active service zones.",
+        "Delivery slots are confirmed prior to dispatch. Ensure accurate address and phone details for timely doorstep handoff.",
+      ],
+    },
+  };
+
+  function openPolicyModal(key) {
+    const policy = POLICIES[key];
+    if (!policy || !policyModal) return;
+    policyModalTitle.textContent = policy.title;
+    policyModalBody.innerHTML = policy.paragraphs.map((p) => `<p>${p}</p>`).join("");
+    policyModal.classList.remove("hidden");
+  }
+
+  function closePolicyModal() {
+    if (policyModal) policyModal.classList.add("hidden");
+  }
+
+  document.querySelectorAll("[data-policy]").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      openPolicyModal(link.dataset.policy);
+    });
+  });
+
+  if (closePolicyModalBtn) {
+    closePolicyModalBtn.addEventListener("click", closePolicyModal);
+  }
+  if (policyModal) {
+    policyModal.addEventListener("click", (e) => {
+      if (e.target === policyModal) closePolicyModal();
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && policyModal && !policyModal.classList.contains("hidden")) {
+      closePolicyModal();
+    }
+  });
+
   // Initial Render
   buildRulerTicks();
   syncMetricInputs();
