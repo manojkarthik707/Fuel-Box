@@ -553,12 +553,12 @@
     tile.addEventListener("click", () => {
       const goal = tile.dataset.heroGoal;
 
-      if (goal !== "custom") {
+      if (goal && goal !== "custom") {
         calcState.goal = goal;
         els.goalBtns.forEach((b) => b.classList.toggle("active", b.dataset.goal === goal));
         recalculate();
       }
-      document.getElementById("calculator").scrollIntoView({ behavior: "smooth" });
+      showPageView("calculator");
     });
   });
 
@@ -642,8 +642,526 @@
     });
   });
 
+  // ---------------- Footer Topic & Policy Details Modal ----------------
+  const topicModalBackdrop = document.getElementById("topicModalBackdrop");
+  const topicModalClose = document.getElementById("topicModalClose");
+  const topicModalCategory = document.getElementById("topicModalCategory");
+  const topicModalTitle = document.getElementById("topicModalTitle");
+  const topicModalLead = document.getElementById("topicModalLead");
+  const topicModalDetails = document.getElementById("topicModalDetails");
+  const topicModalPills = document.getElementById("topicModalPills");
+
+  const footerTopics = {
+    menu: {
+      category: "COMPANY",
+      label: "Menu",
+      title: "Chef-Crafted High-Protein Menu",
+      lead: "The Fuel Box prepares fresh, macro-counted power bowls and balanced meal boxes cooked to match your daily protein and calorie goals.",
+      items: [
+        {
+          head: "Protein-First Bowls",
+          text: "Signature bowls including Tandoori Chicken, Peri-Peri Chicken, Greek Herb Bowls, and high-protein plant-based Tofu options.",
+        },
+        {
+          head: "Lean, Balanced & Bulk Tiers",
+          text: "Portions are calibrated for fat loss, steady maintenance, or clean muscle gain without sacrificing taste.",
+        },
+        {
+          head: "Transparent Macro Counts",
+          text: "Every meal box is structured around exact daily protein targets rather than guesswork meal counting.",
+        },
+        {
+          head: "Fresh Local Preparation",
+          text: "Cooked daily in our Coimbatore kitchen using clean ingredients, balanced carbs, and measured healthy fats.",
+        },
+      ],
+    },
+    plans: {
+      category: "COMPANY",
+      label: "Plans",
+      title: "Personalized Meal Subscription Plans",
+      lead: "We don't count meals—we count protein. Subscribe to weekly or monthly plans tailored to your body metrics and fitness schedule.",
+      items: [
+        {
+          head: "60-Second Target Matching",
+          text: "Calculate your daily protein and calorie requirement using the FuelBox BMI & nutrition engine before choosing a box tier.",
+        },
+        {
+          head: "Weekly & Monthly Subscriptions",
+          text: "Flexible recurring plans designed for busy professionals, athletes, and gym-goers who need consistent daily nutrition.",
+        },
+        {
+          head: "Skip-Day Flexibility",
+          text: "Need a pause while traveling? Submit skip-day requests at least 20 hours before your scheduled delivery slot.",
+        },
+        {
+          head: "Direct WhatsApp Ordering",
+          text: "Confirm, customize, or manage your active meal plan effortlessly with support on +91 7810029931.",
+        },
+      ],
+    },
+    articles: {
+      category: "COMPANY",
+      label: "Articles",
+      title: "Fitness Nutrition & Macro Articles",
+      lead: "Practical guides on clean eating, daily protein targets, BMI interpretation, and sustainable fat loss or muscle building habits.",
+      items: [
+        {
+          head: "Protein Counting vs. Meal Counting",
+          text: "Learn why hitting your daily gram target for protein drives satiety, recovery, and lean body composition better than skipping meals.",
+        },
+        {
+          head: "Reading Your BMI & BMR",
+          text: "Understand how height, weight, and activity level set safe calorie floors so you avoid crash dieting.",
+        },
+        {
+          head: "Cutting vs. Lean Surplus",
+          text: "How a moderate -400 kcal deficit preserves muscle while a clean +320 kcal surplus supports strength gains.",
+        },
+        {
+          head: "Hydration & Meal Timing",
+          text: "Simple routines for pairing 2–3L daily water intake with protein-dense lunches and recovery dinners.",
+        },
+      ],
+    },
+    about: {
+      category: "COMPANY",
+      label: "About",
+      title: "About The Fuel Box",
+      lead: "Eat Smart. Train Hard. Live Well. The Fuel Box is Coimbatore's fitness-first food delivery platform built to make daily macro nutrition effortless.",
+      items: [
+        {
+          head: "Fitness-First Mission",
+          text: "Founded to bridge the gap between generic food delivery and strict athletic nutrition with chef-cooked, goal-aligned meals.",
+        },
+        {
+          head: "Precision Over Guesswork",
+          text: "Every subscription centers on measurable protein, calorie, and macronutrient goals tailored to each subscriber.",
+        },
+        {
+          head: "Rooted in Coimbatore",
+          text: "Operating from Peelamedu, Coimbatore (641004) with reliable local delivery and plans expanding across Tamil Nadu.",
+        },
+        {
+          head: "Built for Consistency",
+          text: "Clean packaging, transparent policies, and responsive human support keep your fitness routine on track every day.",
+        },
+      ],
+    },
+    contact: {
+      category: "COMPANY",
+      label: "Contact",
+      title: "Contact & Kitchen Hub",
+      lead: "Have questions about your meal plan, serviceable zones, or custom protein requirements? Reach The Fuel Box support team directly.",
+      items: [
+        {
+          head: "Email Support",
+          text: "Write to support@thefuelbox.in for subscription help, billing queries, feedback, or partnership inquiries.",
+        },
+        {
+          head: "Phone & WhatsApp",
+          text: "Call or message +91 7810029931 for quick order assistance, skip-day notices, and plan guidance.",
+        },
+        {
+          head: "Coimbatore Address",
+          text: "The Fuel Box, 14 A2, Masakalipalayam Road, Metha Layout, Peelamedu, Coimbatore – 641004, Tamil Nadu.",
+        },
+        {
+          head: "Address Change Window",
+          text: "For active subscriptions, inform support 2–4 hours before your scheduled delivery slot to update your drop location.",
+        },
+      ],
+    },
+    faq: {
+      category: "COMPANY",
+      label: "FAQ",
+      title: "Frequently Asked Questions",
+      lead: "Quick answers on ordering, delivery zones, skipping meals, customization, and subscription management with The Fuel Box.",
+      items: [
+        {
+          head: "Where does Fuel Box deliver?",
+          text: "Deliveries currently cover designated serviceable zones across Coimbatore, with kitchen coverage expanding across Tamil Nadu.",
+        },
+        {
+          head: "Are delivery fees extra?",
+          text: "No—delivery charges are already included in the upfront subscription and meal box pricing.",
+        },
+        {
+          head: "How do I skip a meal day?",
+          text: "Notify our team at least 20 hours ahead of your scheduled delivery window so your meal isn't prepared or deducted.",
+        },
+        {
+          head: "What if a box arrives damaged?",
+          text: "If packaging appears opened or tampered with upon arrival, refuse acceptance, capture photo proof, and contact support immediately.",
+        },
+      ],
+    },
+    terms: {
+      category: "QUICK LINKS",
+      label: "Terms & Conditions",
+      title: "Terms & Conditions",
+      lead: "Guidelines governing account eligibility, accurate order details, subscription usage, and service policies on The Fuel Box platform.",
+      items: [
+        {
+          head: "Eligibility & Account Use",
+          text: "Subscribers must be at least 18 years old or use the platform under explicit parental or legal guardian supervision.",
+        },
+        {
+          head: "Accurate Subscriber Details",
+          text: "Customers are responsible for maintaining accurate contact numbers, delivery addresses, and timing preferences for smooth fulfillment.",
+        },
+        {
+          head: "Dietary & Allergen Notice",
+          text: "Inform support of any food allergies or specific dietary constraints before confirming a recurring meal plan.",
+        },
+        {
+          head: "Service Modifications",
+          text: "Plan changes, pauses, and cancellations follow the cutoff windows outlined in our Delivery and Refund policies.",
+        },
+      ],
+    },
+    refund: {
+      category: "QUICK LINKS",
+      label: "Refund Policy",
+      title: "Cancellation & Refund Policy",
+      lead: "Transparent rules for subscription cancellations, meal preparation deductions, quality resolutions, and refund timelines.",
+      items: [
+        {
+          head: "Within 48 Hours of Purchase",
+          text: "Delivered meal boxes plus one extra box for ingredients in preparation are deducted; the remaining balance is refunded in 5–7 working days.",
+        },
+        {
+          head: "After 48 Hours of Purchase",
+          text: "Refunds account for delivered/upcoming scheduled meals based on delivery timing plus a 30% cancellation charge on the remaining balance.",
+        },
+        {
+          head: "Taste or Quality Resolution",
+          text: "If you report a taste or preparation issue, we first provide a replacement meal to verify and resolve the concern before further action.",
+        },
+        {
+          head: "Tampered Package Claims",
+          text: "Refuse any damaged or opened box at handover, take clear photo proof, and report immediately to support@thefuelbox.in or +91 7810029931.",
+        },
+      ],
+    },
+    privacy: {
+      category: "QUICK LINKS",
+      label: "Privacy Policy",
+      title: "Privacy Policy",
+      lead: "How The Fuel Box collects, protects, and uses your personal details strictly to manage subscriptions and fulfill meal deliveries.",
+      items: [
+        {
+          head: "Information Collected",
+          text: "During signup and checkout, we collect your name, phone number, delivery address, and payment details to manage your orders.",
+        },
+        {
+          head: "Strictly No Data Selling",
+          text: "Your personal contact and nutrition details are never sold, rented, or traded to unrelated third-party marketers.",
+        },
+        {
+          head: "Delivery Partner Sharing",
+          text: "Only your delivery address and mobile number are shared with authorized delivery partners strictly to complete meal box drop-offs.",
+        },
+        {
+          head: "Account & Data Requests",
+          text: "Contact support@thefuelbox.in anytime to update your delivery records or request assistance with your stored account details.",
+        },
+      ],
+    },
+    delivery: {
+      category: "QUICK LINKS",
+      label: "Delivery Policy",
+      title: "Delivery Policy",
+      lead: "Service coverage, slot timing, address change cutoffs, and safe handover procedures for every Fuel Box meal.",
+      items: [
+        {
+          head: "Serviceable Zones",
+          text: "Deliveries operate within active zones in Coimbatore (expanding across Tamil Nadu). Confirm your pin code availability before subscribing.",
+        },
+        {
+          head: "Zero Hidden Delivery Fees",
+          text: "All local delivery charges are already baked into your meal box price—no separate delivery surcharge at checkout.",
+        },
+        {
+          head: "Address & Slot Changes",
+          text: "Updates to your delivery address or recipient details must be shared at least 2 to 4 hours prior to your scheduled slot.",
+        },
+        {
+          head: "Safe Handover Check",
+          text: "Inspect the seal at delivery; if tampered or damaged, decline acceptance with a photo and alert support right away.",
+        },
+      ],
+    },
+    instagram: {
+      category: "QUESTIONS",
+      label: "Instagram",
+      title: "Follow The Fuel Box on Instagram",
+      lead: "Stay updated on fresh menu drops, macro-friendly meal prep tips, Coimbatore delivery updates, and community fitness milestones.",
+      items: [
+        {
+          head: "Daily Meal Highlights",
+          text: "See behind-the-scenes kitchen prep, high-protein power bowls, and new seasonal Fuel Box menu additions.",
+        },
+        {
+          head: "Official Link Access",
+          text: "Visit thefuelbox.in and click Instagram in the site footer for the live official handle and latest reels.",
+        },
+      ],
+    },
+    linkedin: {
+      category: "QUESTIONS",
+      label: "LinkedIn",
+      title: "Connect on LinkedIn",
+      lead: "Follow The Fuel Box's startup journey, corporate wellness meal partnerships, and team updates from Coimbatore.",
+      items: [
+        {
+          head: "Corporate & Gym Partnerships",
+          text: "Partner with The Fuel Box for workplace fitness programs, athlete fuel desks, and team meal subscriptions.",
+        },
+        {
+          head: "Official Link Access",
+          text: "Visit thefuelbox.in and select LinkedIn in the footer for direct company updates and career announcements.",
+        },
+      ],
+    },
+  };
+
+  const pillKeys = ["menu", "plans", "articles", "about", "contact", "faq", "terms", "refund", "privacy", "delivery"];
+
+  function renderTopicPills(activeKey) {
+    if (!topicModalPills) return;
+    topicModalPills.innerHTML = "";
+    pillKeys.forEach((key) => {
+      const topic = footerTopics[key];
+      if (!topic) return;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `topic-pill-btn${key === activeKey ? " active" : ""}`;
+      btn.textContent = topic.label;
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", String(key === activeKey));
+      btn.addEventListener("click", () => openFooterTopic(key));
+      topicModalPills.appendChild(btn);
+    });
+  }
+
+  function openFooterTopic(key) {
+    const topic = footerTopics[key];
+    if (!topic || !topicModalBackdrop) return;
+
+    topicModalCategory.textContent = topic.category;
+    topicModalTitle.textContent = topic.title;
+    topicModalLead.textContent = topic.lead;
+
+    topicModalDetails.innerHTML = "";
+    topic.items.forEach((item) => {
+      const card = document.createElement("div");
+      card.className = "topic-detail-card";
+      const strong = document.createElement("strong");
+      strong.textContent = item.head;
+      const p = document.createElement("p");
+      p.textContent = item.text;
+      card.appendChild(strong);
+      card.appendChild(p);
+      topicModalDetails.appendChild(card);
+    });
+
+    renderTopicPills(key);
+    topicModalBackdrop.hidden = false;
+    document.body.style.overflow = "hidden";
+    if (topicModalClose) topicModalClose.focus();
+  }
+
+  function closeFooterTopic() {
+    if (!topicModalBackdrop || topicModalBackdrop.hidden) return;
+    topicModalBackdrop.hidden = true;
+    document.body.style.overflow = "";
+    if (window.location.hash.startsWith("#topic-")) {
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+  }
+
+  document.querySelectorAll("[data-footer-topic]").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      const key = link.dataset.footerTopic;
+      if (key && footerTopics[key]) {
+        history.replaceState(null, "", `#topic-${key}`);
+        openFooterTopic(key);
+      }
+    });
+  });
+
+  if (topicModalClose) {
+    topicModalClose.addEventListener("click", closeFooterTopic);
+  }
+
+  if (topicModalBackdrop) {
+    topicModalBackdrop.addEventListener("click", (e) => {
+      if (e.target === topicModalBackdrop) closeFooterTopic();
+    });
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && topicModalBackdrop && !topicModalBackdrop.hidden) {
+      closeFooterTopic();
+    }
+  });
+
+  function checkTopicHash() {
+    if (window.location.hash.startsWith("#topic-")) {
+      const key = window.location.hash.replace("#topic-", "");
+      if (footerTopics[key]) openFooterTopic(key);
+    }
+  }
+
+  window.addEventListener("hashchange", checkTopicHash);
+  checkTopicHash();
+
+  // ---------------- Top 5s Intro Video Controls ----------------
+  const introVideo = document.getElementById("introMealVideo");
+  const videoToggleBtn = document.getElementById("videoToggleBtn");
+  const videoToggleIcon = document.getElementById("videoToggleIcon");
+  const videoToggleLabel = document.getElementById("videoToggleLabel");
+  const videoReplayBtn = document.getElementById("videoReplayBtn");
+  let userPausedVideo = false;
+
+  function syncVideoPill() {
+    if (!introVideo || !videoToggleBtn) return;
+    const paused = introVideo.paused;
+    if (videoToggleIcon) videoToggleIcon.textContent = paused ? "▶" : "❚❚";
+    if (videoToggleLabel) videoToggleLabel.textContent = paused ? "Paused" : "5s Loop";
+    videoToggleBtn.setAttribute("aria-label", paused ? "Play intro video" : "Pause intro video");
+  }
+
+  if (introVideo && videoToggleBtn) {
+    videoToggleBtn.addEventListener("click", () => {
+      if (introVideo.paused) {
+        userPausedVideo = false;
+        introVideo.play().catch(() => {});
+      } else {
+        userPausedVideo = true;
+        introVideo.pause();
+      }
+      syncVideoPill();
+    });
+
+    introVideo.addEventListener("play", syncVideoPill);
+    introVideo.addEventListener("pause", syncVideoPill);
+  }
+
+  if (introVideo && videoReplayBtn) {
+    videoReplayBtn.addEventListener("click", () => {
+      userPausedVideo = false;
+      introVideo.currentTime = 0;
+      introVideo.play().catch(() => {});
+      syncVideoPill();
+    });
+  }
+
+  // ---------------- Multi-Page View Router ----------------
+  const pageViews = document.querySelectorAll(".page-view");
+  const validViews = new Set(["home", "calculator", "plans", "about"]);
+
+  function showPageView(viewName, opts = {}) {
+    const targetView = validViews.has(viewName) ? viewName : "home";
+    const { updateHash = true, scrollTop = true } = opts;
+
+    pageViews.forEach((view) => {
+      const match = view.dataset.page === targetView;
+      view.hidden = !match;
+      view.classList.toggle("active", match);
+    });
+
+    if (navLinks) {
+      navLinks.querySelectorAll("a[data-view]").forEach((link) => {
+        link.classList.toggle("active", link.dataset.view === targetView);
+      });
+      navLinks.classList.remove("open");
+      if (navToggle) navToggle.setAttribute("aria-expanded", "false");
+    }
+
+    if (introVideo) {
+      if (targetView === "home") {
+        if (!userPausedVideo) introVideo.play().catch(() => {});
+      } else {
+        introVideo.pause();
+      }
+      syncVideoPill();
+    }
+
+    if (updateHash && window.location.hash !== `#${targetView}`) {
+      history.replaceState(null, "", `#${targetView}`);
+    }
+
+    if (scrollTop) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
+  document.addEventListener("click", (e) => {
+    const trigger = e.target.closest("[data-view]");
+    if (!trigger) return;
+    if (document.body.classList.contains("is-editing-inline") && trigger.closest("[data-editable]")) {
+      return;
+    }
+    const targetView = trigger.dataset.view;
+    if (!validViews.has(targetView)) return;
+
+    e.preventDefault();
+    const jumpTab = trigger.dataset.jumpTab;
+    showPageView(targetView);
+
+    if (targetView === "about" && jumpTab) {
+      const tabBtn = document.querySelector(`.arch-tab[data-arch="${jumpTab}"]`);
+      if (tabBtn) tabBtn.click();
+    }
+  });
+
+  // Plans Page: Weekly / Monthly Cadence Toggle & Calibrate Actions
+  document.querySelectorAll(".cadence-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const cadence = btn.dataset.cadence;
+      document.querySelectorAll(".cadence-btn").forEach((b) => b.classList.toggle("active", b === btn));
+      document.querySelectorAll(".plan-cadence-note").forEach((note) => {
+        const text = note.dataset[cadence];
+        if (text) note.textContent = text;
+      });
+    });
+  });
+
+  document.querySelectorAll(".plan-calibrate-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const goal = btn.dataset.planGoal;
+      if (goal) {
+        calcState.goal = goal;
+        els.goalBtns.forEach((b) => b.classList.toggle("active", b.dataset.goal === goal));
+        recalculate();
+      }
+      showPageView("calculator");
+    });
+  });
+
+  function resolveViewFromHash() {
+    const raw = window.location.hash.replace(/^#/, "");
+    if (!raw || raw === "top") {
+      showPageView("home", { updateHash: false, scrollTop: false });
+      return;
+    }
+    if (raw === "architecture") {
+      showPageView("about", { updateHash: false, scrollTop: false });
+      return;
+    }
+    if (validViews.has(raw)) {
+      showPageView(raw, { updateHash: false, scrollTop: false });
+    }
+  }
+
+  window.addEventListener("hashchange", resolveViewFromHash);
+
   // Initial Render
   buildRulerTicks();
   syncMetricInputs();
   recalculate();
+  resolveViewFromHash();
 })();

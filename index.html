@@ -21,7 +21,7 @@
   <!-- Top Dark Navbar -->
   <header class="site-header" id="top">
     <div class="container nav-inner">
-      <a href="#top" class="brand" aria-label="The FuelBox Home">
+      <a href="#home" class="brand" data-view="home" aria-label="The FuelBox Home">
         <img src="assets/fuelbox-icon.svg" alt="The FuelBox emblem" class="brand-emblem" />
         <span class="brand-lockup">
           <small>THE</small>
@@ -34,22 +34,59 @@
       </button>
 
       <nav class="nav-links" id="navLinks" aria-label="Main Navigation">
-        <a href="#top" class="active">Home</a>
-        <a href="#calculator">BMI Calc</a>
-        <a href="#architecture">Plans</a>
-        <a href="#architecture" data-jump-tab="overview">About Us</a>
+        <a href="#home" data-view="home" class="active">Home</a>
+        <a href="#calculator" data-view="calculator">BMI Calc</a>
+        <a href="#plans" data-view="plans">Plans</a>
+        <a href="#about" data-view="about" data-jump-tab="overview">About Us</a>
       </nav>
 
       <div class="nav-right">
         <button type="button" class="btn btn-dark-outline btn-sm editor-launch-btn" id="openEditorBtn">
           &#9998; Edit Site
         </button>
-        <a href="#calculator" class="btn btn-coral btn-sm">Calculate BMI</a>
+        <a href="#calculator" data-view="calculator" class="btn btn-coral btn-sm">Calculate BMI</a>
       </div>
     </div>
   </header>
 
   <main>
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <div class="page-view active" id="view-home" data-page="home">
+    <!-- 00. FULL-WIDTH TOP VIDEO SHOWCASE -->
+    <section class="hero-video-stage" aria-label="FuelBox Meal Box Preview Video">
+      <video
+        id="introMealVideo"
+        class="hero-intro-video"
+        src="assets/fuelbox-meal-intro.webm"
+        poster="assets/video-poster.jpg"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        aria-label="5-second FuelBox preview showing a person receiving and enjoying a protein-focused meal box"
+      ></video>
+      <div class="hero-video-scrim" aria-hidden="true"></div>
+
+      <div class="hero-video-controls">
+        <button type="button" class="video-toggle-pill" id="videoToggleBtn" aria-label="Pause intro video">
+          <span id="videoToggleIcon">&#10074;&#10074;</span>
+          <span id="videoToggleLabel">5s Loop</span>
+        </button>
+        <button type="button" class="video-toggle-pill" id="videoReplayBtn" aria-label="Replay 5-second video">
+          <span>&#8635; Replay 5s</span>
+        </button>
+      </div>
+
+      <div class="container hero-video-overlay">
+        <span class="hero-video-eyebrow">5-SEC PROTEIN MEAL PREVIEW</span>
+        <h2 class="hero-video-title">Fresh High-Protein Meal Box, Delivered Ready to Fuel</h2>
+        <div class="hero-video-actions">
+          <a href="#calculator" data-view="calculator" class="btn btn-coral">Match My Meal Box &rarr;</a>
+        </div>
+      </div>
+    </section>
+
     <!-- 01. HERO + CHOOSE YOUR GOAL (Template 01 Theme) -->
     <section class="hero-section">
       <div class="hero-dark-zone">
@@ -67,10 +104,10 @@
               goals&mdash;all in one place.
             </p>
             <div class="hero-actions">
-              <a href="#calculator" class="btn btn-coral">
+              <a href="#calculator" data-view="calculator" class="btn btn-coral">
                 Calculate BMI <span aria-hidden="true">&rarr;</span>
               </a>
-              <a href="#architecture" class="btn btn-dark-outline">How It Works</a>
+              <a href="#about" data-view="about" class="btn btn-dark-outline">How It Works</a>
             </div>
           </div>
 
@@ -92,7 +129,7 @@
 
           <!-- Right Edge 4-Item Feature Rail -->
           <aside class="hero-rail" aria-label="Core Features">
-            <a href="#calculator" class="rail-item">
+            <a href="#calculator" data-view="calculator" class="rail-item">
               <span class="rail-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
                   <path d="M6 3v18M10 7H6M10 12H6M10 17H6M15 4h5v16h-5z"/>
@@ -100,7 +137,7 @@
               </span>
               <span>Height &amp; Weight</span>
             </a>
-            <a href="#calculator" class="rail-item">
+            <a href="#calculator" data-view="calculator" class="rail-item">
               <span class="rail-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
                   <circle cx="12" cy="12" r="9"/>
@@ -109,7 +146,7 @@
               </span>
               <span>BMI<br/>Calculator</span>
             </a>
-            <a href="#calculator" class="rail-item">
+            <a href="#plans" data-view="plans" class="rail-item">
               <span class="rail-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
                   <path d="M12 3c4 4 6 7 6 11a6 6 0 11-12 0c0-4 2-7 6-11z"/>
@@ -117,7 +154,7 @@
               </span>
               <span>Dieting<br/>Plans</span>
             </a>
-            <a href="#architecture" class="rail-item">
+            <a href="#about" data-view="about" class="rail-item">
               <span class="rail-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
                   <path d="M3 12h4l3-7 4 14 3-7h4"/>
@@ -197,14 +234,17 @@
               <small>Tailored to BMI</small>
             </button>
 
-            <a href="#calculator" class="goal-next-arrow" aria-label="Jump to BMI calculator">
+            <a href="#calculator" data-view="calculator" class="goal-next-arrow" aria-label="Jump to BMI calculator">
               <span>&rarr;</span>
             </a>
           </div>
         </div>
       </div>
     </section>
+    </div>
 
+    <!-- ==================== VIEW 2: BMI CALCULATOR ==================== -->
+    <div class="page-view" id="view-calculator" data-page="calculator" hidden>
     <!-- 02. INTERACTIVE HEIGHT, WEIGHT & BMI CALCULATOR -->
     <section class="calc-section" id="calculator">
       <div class="calc-dark-banner">
@@ -479,11 +519,143 @@
                 <img src="assets/meal-balanced.svg" alt="Recommended FuelBox meal" />
               </div>
             </div>
+
+            <div class="calc-next-bar">
+              <span>Ready to turn these macros into daily meal boxes?</span>
+              <a href="#plans" data-view="plans" class="btn btn-coral btn-sm">View Available Plans &rarr;</a>
+            </div>
           </div>
         </div>
       </div>
     </section>
+    </div>
 
+    <!-- ==================== VIEW 3: PLANS ==================== -->
+    <div class="page-view" id="view-plans" data-page="plans" hidden>
+    <section class="plans-section" id="plans">
+      <div class="plans-banner">
+        <div class="container plans-banner-inner">
+          <div>
+            <p class="tracked-eyebrow">WE DON&rsquo;T COUNT MEALS &bull; WE COUNT PROTEIN</p>
+            <h2>Choose Your <span class="coral">FuelBox Meal Plan</span></h2>
+            <p class="banner-sub">
+              Chef-cooked, macro-counted meal subscriptions delivered fresh across Coimbatore with zero hidden delivery charges.
+            </p>
+          </div>
+          <div class="unit-pill-control plan-cadence-toggle" role="group" aria-label="Plan Duration">
+            <button type="button" class="unit-btn cadence-btn active" data-cadence="weekly">Weekly (5 Days)</button>
+            <button type="button" class="unit-btn cadence-btn" data-cadence="monthly">Monthly (24 Days)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="plans-body">
+        <div class="container">
+          <div class="plans-grid">
+            <!-- Plan 1: Fat Loss / Lean Cut -->
+            <article class="white-panel plan-card">
+              <div class="plan-card-top">
+                <span class="plan-tier-badge tier-cut">FAT LOSS &bull; CUT</span>
+                <img src="assets/meal-deficit.svg" alt="Lean Cut high-protein meal box" class="plan-card-img" />
+              </div>
+              <h3>Lean Cut Box</h3>
+              <p class="plan-card-desc">
+                Smart calorie-deficit bowls engineered to keep daily protein high while shedding stubborn body fat without energy crashes.
+              </p>
+              <div class="plan-macro-row">
+                <div><small>Daily Target</small><strong>1,650 &ndash; 1,850 kcal</strong></div>
+                <div><small>Protein Focus</small><strong>130g+ / day</strong></div>
+              </div>
+              <ul class="plan-perks">
+                <li>Tandoori &amp; Herb Chicken or Tofu Power Bowls</li>
+                <li>High-fiber greens, quinoa &amp; measured dressings</li>
+                <li><span class="plan-cadence-note" data-weekly="5-day trial cycle • Flexible pause" data-monthly="24-day cycle • Best value + skip-day support">5-day trial cycle &bull; Flexible pause</span></li>
+              </ul>
+              <div class="plan-card-actions">
+                <button type="button" class="btn btn-coral btn-sm plan-calibrate-btn" data-plan-goal="lose">Calibrate for Cut &rarr;</button>
+                <a href="https://wa.me/917810029931?text=Hi%20FuelBox%2C%20I%20would%20like%20details%20about%20the%20Lean%20Cut%20Box%20plan." target="_blank" rel="noopener noreferrer" class="btn btn-dark-outline btn-sm">Order via WhatsApp</a>
+              </div>
+            </article>
+
+            <!-- Plan 2: Balanced Fuel -->
+            <article class="white-panel plan-card plan-card-featured">
+              <div class="plan-card-top">
+                <span class="plan-tier-badge tier-balanced">MOST POPULAR &bull; MAINTAIN</span>
+                <img src="assets/meal-balanced.svg" alt="Balanced Fuel meal box" class="plan-card-img" />
+              </div>
+              <h3>Balanced Fuel Box</h3>
+              <p class="plan-card-desc">
+                Steady everyday nutrition pairing clean protein, slow-digesting carbs, and healthy fats for busy workdays and gym consistency.
+              </p>
+              <div class="plan-macro-row">
+                <div><small>Daily Target</small><strong>2,100 &ndash; 2,300 kcal</strong></div>
+                <div><small>Protein Focus</small><strong>125g+ / day</strong></div>
+              </div>
+              <ul class="plan-perks">
+                <li>Greek Herb, Peri-Peri &amp; Roasted Bowl rotation</li>
+                <li>Aligned with healthy BMI (18.5&ndash;24.9) maintenance</li>
+                <li><span class="plan-cadence-note" data-weekly="5-day trial cycle • Free Coimbatore delivery" data-monthly="24-day cycle • Priority morning & lunch slots">5-day trial cycle &bull; Free Coimbatore delivery</span></li>
+              </ul>
+              <div class="plan-card-actions">
+                <button type="button" class="btn btn-coral btn-sm plan-calibrate-btn" data-plan-goal="maintain">Calibrate Balanced &rarr;</button>
+                <a href="https://wa.me/917810029931?text=Hi%20FuelBox%2C%20I%20would%20like%20details%20about%20the%20Balanced%20Fuel%20Box%20plan." target="_blank" rel="noopener noreferrer" class="btn btn-dark-outline btn-sm">Order via WhatsApp</a>
+              </div>
+            </article>
+
+            <!-- Plan 3: Muscle Gain / Bulk -->
+            <article class="white-panel plan-card">
+              <div class="plan-card-top">
+                <span class="plan-tier-badge tier-gain">MUSCLE GAIN &bull; SURPLUS</span>
+                <img src="assets/meal-protein.svg" alt="Muscle Bulk double-protein meal box" class="plan-card-img" />
+              </div>
+              <h3>Muscle Bulk Box</h3>
+              <p class="plan-card-desc">
+                Clean +320 kcal surplus bowls loaded with extra lean protein and complex recovery carbs to fuel hypertrophy and strength training.
+              </p>
+              <div class="plan-macro-row">
+                <div><small>Daily Target</small><strong>2,600 &ndash; 2,900 kcal</strong></div>
+                <div><small>Protein Focus</small><strong>155g+ / day</strong></div>
+              </div>
+              <ul class="plan-perks">
+                <li>Double-protein portions with nutrient-dense sides</li>
+                <li>Clean whole foods—zero empty sugars or fillers</li>
+                <li><span class="plan-cadence-note" data-weekly="5-day trial cycle • 20h skip-day notice" data-monthly="24-day cycle • Custom protein boost options">5-day trial cycle &bull; 20h skip-day notice</span></li>
+              </ul>
+              <div class="plan-card-actions">
+                <button type="button" class="btn btn-coral btn-sm plan-calibrate-btn" data-plan-goal="gain">Calibrate for Gain &rarr;</button>
+                <a href="https://wa.me/917810029931?text=Hi%20FuelBox%2C%20I%20would%20like%20details%20about%20the%20Muscle%20Bulk%20Box%20plan." target="_blank" rel="noopener noreferrer" class="btn btn-dark-outline btn-sm">Order via WhatsApp</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="white-panel plans-promise-bar">
+            <div>
+              <span class="coral-eyebrow">SUBSCRIPTION FLEXIBILITY</span>
+              <h4>Every FuelBox Plan Includes</h4>
+            </div>
+            <div class="plans-promise-items">
+              <span>&#10004; Delivery fees included (Coimbatore)</span>
+              <span>&#10004; 20-hour advance skip-day notice</span>
+              <span>&#10004; 2&ndash;4h address update window</span>
+              <span>&#10004; Exact daily protein calculation</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <!-- ==================== VIEW 4: ABOUT US ==================== -->
+    <div class="page-view" id="view-about" data-page="about" hidden>
+    <div class="about-banner">
+      <div class="container">
+        <p class="tracked-eyebrow">EAT SMART &bull; TRAIN HARD &bull; LIVE WELL</p>
+        <h2>About <span class="coral">The FuelBox</span></h2>
+        <p class="banner-sub">
+          Coimbatore&rsquo;s fitness-first food delivery platform&mdash;combining anthropometric BMI science with fresh, protein-counted meal boxes.
+        </p>
+      </div>
+    </div>
     <!-- 04. PROJECT INFO & SYSTEM ARCHITECTURE (Template 04 Tabbed Overview Theme) -->
     <section class="arch-section" id="architecture">
       <div class="container">
@@ -554,25 +726,152 @@
         </div>
       </div>
     </section>
+    </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <a href="#top" class="brand" aria-label="The FuelBox Home">
-        <img src="assets/fuelbox-icon.svg" alt="The FuelBox emblem" class="brand-emblem" />
-        <span class="brand-lockup">
-          <small>THE</small>
-          <strong>FUELBOX</strong>
-        </span>
-      </a>
-      <div class="footer-links">
-        <a href="#top">Home</a>
-        <a href="#calculator">BMI Calculator</a>
-        <a href="#architecture">Project Info</a>
+  <footer class="site-footer" id="siteFooter">
+    <div class="container footer-grid">
+      <!-- Brand Column -->
+      <div class="footer-brand-col">
+        <a href="#home" data-view="home" class="footer-brand" aria-label="The FuelBox Home">
+          <img src="assets/fuelbox-icon.svg" alt="The FuelBox emblem" class="footer-brand-emblem" />
+          <span class="footer-brand-wordmark">FUELBOX</span>
+        </a>
+        <p class="footer-tagline">Eat Smart. Train Hard. Live Well.</p>
+        <p class="footer-subline">First fitness-first food delivery platform.</p>
       </div>
-      <p class="footer-note">FuelBox &bull; Height, Weight, BMI &amp; Personalized Nutrition Project</p>
+
+      <!-- Company Column -->
+      <div class="footer-col">
+        <h4 class="footer-heading">COMPANY</h4>
+        <ul class="footer-list">
+          <li><a href="#topic-menu" data-footer-topic="menu">Menu</a></li>
+          <li><a href="#plans" data-view="plans">Plans</a></li>
+          <li><a href="#topic-articles" data-footer-topic="articles">Articles</a></li>
+          <li><a href="#about" data-view="about">About</a></li>
+          <li><a href="#topic-contact" data-footer-topic="contact">Contact</a></li>
+          <li><a href="#topic-faq" data-footer-topic="faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <!-- Quick Links Column -->
+      <div class="footer-col">
+        <h4 class="footer-heading">QUICK LINKS</h4>
+        <ul class="footer-list">
+          <li><a href="#topic-terms" data-footer-topic="terms">Terms &amp; Conditions</a></li>
+          <li><a href="#topic-refund" data-footer-topic="refund">Refund Policy</a></li>
+          <li><a href="#topic-privacy" data-footer-topic="privacy">Privacy Policy</a></li>
+          <li><a href="#topic-delivery" data-footer-topic="delivery">Delivery Policy</a></li>
+        </ul>
+      </div>
+
+      <!-- Support Column -->
+      <div class="footer-col">
+        <h4 class="footer-heading">SUPPORT</h4>
+        <ul class="footer-list footer-icon-list">
+          <li>
+            <a href="mailto:support@thefuelbox.in">
+              <svg class="footer-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="M3 7l9 6 9-6" />
+              </svg>
+              <span>support@thefuelbox.in</span>
+            </a>
+          </li>
+          <li>
+            <a href="tel:+917810029931">
+              <svg class="footer-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.12.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0122 16.92z" />
+              </svg>
+              <span>+91 7810029931</span>
+            </a>
+          </li>
+          <li class="footer-address-item">
+            <svg class="footer-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M12 21s-6-5.33-6-10a6 6 0 1112 0c0 4.67-6 10-6 10z" />
+              <circle cx="12" cy="11" r="2.2" />
+            </svg>
+            <address>
+              The Fuel Box<br />
+              14 A2, Masakalipalayam Road,<br />
+              Metha Layout,<br />
+              Peelamedu, Coimbatore &ndash;<br />
+              641004
+            </address>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Questions / Social Column -->
+      <div class="footer-col">
+        <h4 class="footer-heading">QUESTIONS</h4>
+        <ul class="footer-list footer-icon-list">
+          <li>
+            <a href="#topic-instagram" data-footer-topic="instagram">
+              <svg class="footer-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+              </svg>
+              <span>Instagram</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://wa.me/917810029931" target="_blank" rel="noopener noreferrer">
+              <svg class="footer-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M21 11.5a8.5 8.5 0 01-12.55 7.47L3 20.5l1.58-5.2A8.5 8.5 0 1121 11.5z" />
+                <path d="M9.5 9.2c.2-.4.4-.4.6-.4h.5c.2 0 .4.1.5.4l.6 1.4c.1.2.1.4 0 .5l-.4.5c-.1.1-.2.3-.1.5.4.8 1.1 1.5 1.9 1.9.2.1.4 0 .5-.1l.5-.4c.1-.1.3-.1.5 0l1.4.6c.3.1.4.3.4.5v.5c0 .2 0 .4-.4.6-.5.3-1.5.5-2.9-.1-1.6-.7-3.3-2.4-4-4-.6-1.4-.4-2.4-.1-2.9z" />
+              </svg>
+              <span>WhatsApp</span>
+            </a>
+          </li>
+          <li>
+            <a href="#topic-linkedin" data-footer-topic="linkedin">
+              <svg class="footer-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="3" />
+                <path d="M8 11v5M8 8v.01M12 16v-5M12 13a2 2 0 014 0v3" />
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom-bar">
+      <p class="footer-note">&copy; The Fuel Box &bull; Coimbatore, India &bull; <a href="https://thefuelbox.in/" target="_blank" rel="noopener noreferrer">thefuelbox.in</a></p>
+      <span class="footer-tip">Click any topic above to view full details &amp; policies</span>
     </div>
   </footer>
+
+  <!-- Footer Topic & Policy Detail Modal -->
+  <div class="topic-modal-backdrop" id="topicModalBackdrop" hidden>
+    <div class="topic-modal" id="topicModal" role="dialog" aria-modal="true" aria-labelledby="topicModalTitle">
+      <div class="topic-modal-head">
+        <div>
+          <span class="coral-eyebrow" id="topicModalCategory">COMPANY</span>
+          <h3 id="topicModalTitle">Menu</h3>
+        </div>
+        <button type="button" class="topic-modal-close" id="topicModalClose" aria-label="Close topic details">&times;</button>
+      </div>
+
+      <div class="topic-modal-pills" id="topicModalPills" role="tablist" aria-label="FuelBox Topics"></div>
+
+      <div class="topic-modal-body">
+        <p class="topic-modal-lead" id="topicModalLead"></p>
+        <div class="topic-detail-grid" id="topicModalDetails"></div>
+      </div>
+
+      <div class="topic-modal-foot">
+        <a href="https://thefuelbox.in/" target="_blank" rel="noopener noreferrer" class="btn btn-coral btn-sm">
+          Visit Official Site (thefuelbox.in) &rarr;
+        </a>
+        <a href="https://wa.me/917810029931" target="_blank" rel="noopener noreferrer" class="btn btn-dark-outline btn-sm topic-wa-btn">
+          Chat on WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
 
   <!-- Floating Quick-Launch Editor Button (for mobile & scrolled view) -->
   <button type="button" class="editor-fab" id="editorFab" aria-label="Open Website Editor">
