@@ -17,65 +17,175 @@
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
-  <!-- Top Dark Navbar -->
+<body class="splash-locked">
+  <!-- Opening Craving Trolley & Cloche Reveal Animation -->
+  <div class="splash-overlay stage-roll" id="fuelboxSplash" aria-label="The FuelBox opening animation">
+    <div class="splash-spotlight" aria-hidden="true"></div>
+    <div class="splash-stage">
+      <div class="splash-trolley-wrap" id="splashTrolleyWrap">
+        <svg viewBox="0 0 360 295" class="splash-svg" fill="none" aria-hidden="true">
+          <defs>
+            <radialGradient id="clocheGlowGrad" cx="50%" cy="68%" r="58%">
+              <stop offset="0%" stop-color="#c9ebd7" stop-opacity="1" />
+              <stop offset="35%" stop-color="#2b6648" stop-opacity="0.85" />
+              <stop offset="100%" stop-color="#1f4d36" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="clocheDomeGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f7fbf4" />
+              <stop offset="52%" stop-color="#d2e3c9" />
+              <stop offset="100%" stop-color="#96b28d" />
+            </linearGradient>
+            <linearGradient id="trolleyMetalGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#8da193" />
+              <stop offset="50%" stop-color="#e3ede6" />
+              <stop offset="100%" stop-color="#7c9182" />
+            </linearGradient>
+          </defs>
+
+          <!-- Floor Shadow -->
+          <ellipse cx="188" cy="280" rx="116" ry="8" fill="rgba(0, 0, 0, 0.52)" />
+
+          <!-- Hot Rising Vapours (evaporate for 2s above the huge cloche) -->
+          <g class="splash-steam-group" id="clocheSteam">
+            <path class="steam-plume p1" d="M138 78 C128 58 148 42 136 22 C130 12 140 4 135 -4" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+            <path class="steam-plume p2" d="M164 68 C154 46 174 30 162 10 C156 0 166 -8 161 -14" stroke="#ffe5de" stroke-width="4.4" stroke-linecap="round" />
+            <path class="steam-plume p3" d="M190 64 C200 42 180 26 192 6 C198 -4 188 -12 193 -18" stroke="#ffffff" stroke-width="4.6" stroke-linecap="round" />
+            <path class="steam-plume p4" d="M216 68 C226 48 206 32 218 12 C224 2 214 -6 219 -12" stroke="#ffe5de" stroke-width="4" stroke-linecap="round" />
+            <path class="steam-plume p5" d="M240 78 C248 60 232 46 242 28 C246 18 238 10 243 2" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" />
+          </g>
+
+          <!-- Warm Portal Burst Revealed Inside Cloche -->
+          <g class="splash-inner-reveal" id="clocheInnerReveal">
+            <ellipse cx="190" cy="144" rx="86" ry="52" fill="url(#clocheGlowGrad)" />
+            <path d="M126 154 A64 48 0 0 1 254 154 Z" fill="#1b2820" stroke="#4d8f6b" stroke-width="2.6" />
+            <circle cx="164" cy="138" r="9" fill="#1f4d36" />
+            <circle cx="190" cy="128" r="11" fill="#22c55e" />
+            <circle cx="215" cy="138" r="9" fill="#f59e0b" />
+            <rect x="150" y="147" width="80" height="3.5" rx="1.75" fill="#e7efe1" />
+          </g>
+
+          <!-- HUGE FuelBox Cloche Dome Lid (lifts & tilts open) -->
+          <g class="splash-cloche-lid" id="clocheLid">
+            <!-- Cloche Knob -->
+            <path d="M178 66 C178 54 202 54 202 66 Z" fill="#1f4d36" stroke="#ffffff" stroke-width="2" />
+            <!-- Cloche Dome -->
+            <path d="M110 156 A80 80 0 0 1 270 156 Z" fill="url(#clocheDomeGrad)" stroke="#1f3827" stroke-width="3.8" />
+            <!-- Inner Highlight Arc (from fuelbox-icon.svg) -->
+            <path d="M124 145 A66 66 0 0 1 164 90" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0.9" />
+            <!-- Steam Etching on Logo -->
+            <path d="M168 134 C163 125 173 116 168 107" stroke="#4d6053" stroke-width="3" stroke-linecap="round" />
+            <path d="M190 130 C185 121 195 112 190 103" stroke="#4d6053" stroke-width="3" stroke-linecap="round" />
+            <path d="M212 134 C207 125 217 116 212 107" stroke="#4d6053" stroke-width="3" stroke-linecap="round" />
+          </g>
+
+          <!-- Platter Divider -->
+          <line x1="98" y1="158" x2="282" y2="158" stroke="#1f4d36" stroke-width="4.2" stroke-linecap="round" />
+
+          <!-- Serving / Craving Trolley -->
+          <g class="splash-trolley-cart">
+            <!-- Push Handle & Frame -->
+            <path d="M40 122 L66 122 L84 246" stroke="url(#trolleyMetalGrad)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="38" cy="122" r="6.5" fill="#1f4d36" />
+            <path d="M292 166 L276 246" stroke="url(#trolleyMetalGrad)" stroke-width="5.5" stroke-linecap="round" />
+            <!-- Top Tray -->
+            <rect x="70" y="160" width="228" height="12" rx="6" fill="url(#trolleyMetalGrad)" stroke="#1f3827" stroke-width="1.8" />
+            <!-- Lower Tray -->
+            <rect x="82" y="232" width="198" height="9" rx="4.5" fill="url(#trolleyMetalGrad)" stroke="#1f3827" stroke-width="1.6" />
+
+            <!-- Prominent FuelBox Lower Semicircle + Barbell + "THE" Logo Crest -->
+            <g transform="translate(190, 162)">
+              <path d="M-74 2 A74 68 0 0 0 74 2" stroke="#dce7df" stroke-width="3" stroke-linecap="round" fill="rgba(20, 28, 23, 0.72)" />
+              <rect x="-46" y="20" width="92" height="4" rx="2" fill="#e7efe1" />
+              <rect x="-12" y="17.5" width="24" height="9" rx="2" fill="#1f4d36" />
+              <rect x="-40" y="13" width="5" height="18" rx="1.2" fill="#e7efe1" />
+              <rect x="-32" y="9" width="6" height="26" rx="1.4" fill="#e7efe1" />
+              <rect x="35" y="13" width="5" height="18" rx="1.2" fill="#e7efe1" />
+              <rect x="26" y="9" width="6" height="26" rx="1.4" fill="#e7efe1" />
+              <text x="0" y="55" text-anchor="middle" fill="#e7efe1" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="700" letter-spacing="2.4">THE</text>
+            </g>
+
+            <!-- Left Wheel -->
+            <g class="trolley-wheel">
+              <circle cx="98" cy="260" r="17" fill="#1e2a22" stroke="#dce7df" stroke-width="3.5" />
+              <line x1="98" y1="246" x2="98" y2="274" stroke="#2b6648" stroke-width="2.4" />
+              <line x1="84" y1="260" x2="112" y2="260" stroke="#2b6648" stroke-width="2.4" />
+              <circle cx="98" cy="260" r="5" fill="#ffffff" />
+            </g>
+            <!-- Right Wheel -->
+            <g class="trolley-wheel">
+              <circle cx="264" cy="260" r="17" fill="#1e2a22" stroke="#dce7df" stroke-width="3.5" />
+              <line x1="264" y1="246" x2="264" y2="274" stroke="#2b6648" stroke-width="2.4" />
+              <line x1="250" y1="260" x2="278" y2="260" stroke="#2b6648" stroke-width="2.4" />
+              <circle cx="264" cy="260" r="5" fill="#ffffff" />
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="splash-brand-caption">
+        <span class="splash-kicker" id="splashStatusText">SERVING FRESH PROTEIN...</span>
+        <strong class="splash-wordmark">THE FUELBOX</strong>
+        <small>Eat Smart. Train Hard. Live Well.</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-portal" id="pagePortal">
+  <!-- Top Navbar with Menu Bar & Centered Large Logo -->
   <header class="site-header" id="top">
     <div class="container nav-inner">
-      <a href="#top" class="brand brand-stacked" aria-label="The FuelBox Home">
-        <svg class="brand-emblem" viewBox="0 0 120 120" fill="none" overflow="visible" aria-hidden="true">
-          <g class="cloche-lid">
-            <path d="M53.5 16 C53.5 10.5 66.5 10.5 66.5 16 Z" fill="#1B3222"/>
-            <path d="M16 58 A44 44 0 0 1 104 58" stroke="#1B3222" stroke-width="3.2" stroke-linecap="round"/>
-            <path d="M22.5 52 A38 38 0 0 1 46 23.5" stroke="#1B3222" stroke-width="2.2" stroke-linecap="round"/>
-          </g>
-          <g stroke="#354B3B" stroke-width="2.3" stroke-linecap="round">
-            <path d="M47 48 C44 43 50 38 47 33"/>
-            <path d="M60 46 C57 41 63 36 60 31"/>
-            <path d="M73 48 C70 43 76 38 73 33"/>
-          </g>
-          <path d="M17 62 A43 43 0 0 0 42 100" stroke="#1B3222" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M103 62 A43 43 0 0 1 78 100" stroke="#1B3222" stroke-width="2.2" stroke-linecap="round"/>
-          <line x1="15" y1="60" x2="105" y2="60" stroke="#1B3222" stroke-width="2.8" stroke-linecap="round"/>
-          <g fill="#1B3222">
-            <rect x="26" y="75.5" width="68" height="2.8" rx="1.4"/>
-            <rect x="52" y="73.5" width="16" height="6.8" rx="1.5"/>
-            <rect x="49" y="71.5" width="2.8" height="10.8" rx="1"/>
-            <rect x="68.2" y="71.5" width="2.8" height="10.8" rx="1"/>
-            <rect x="30" y="71" width="3.5" height="12" rx="1"/>
-            <rect x="35" y="68" width="4" height="18" rx="1"/>
-            <rect x="40.5" y="65" width="4.5" height="24" rx="1.2"/>
-            <rect x="86.5" y="71" width="3.5" height="12" rx="1"/>
-            <rect x="81" y="68" width="4" height="18" rx="1"/>
-            <rect x="75" y="65" width="4.5" height="24" rx="1.2"/>
-          </g>
-          <text x="60" y="103.5" text-anchor="middle" fill="#1B3222" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" font-weight="500" letter-spacing="1.6">THE</text>
-        </svg>
-        <span class="brand-stacked-word">FUELBOX</span>
-        <span class="brand-stacked-bar" aria-hidden="true"></span>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu bar" aria-expanded="false" aria-controls="navLinks">
+        <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="nav-toggle-label">Menu</span>
+      </button>
+
+      <a href="#home" class="brand" data-view="home" aria-label="The FuelBox Home">
+        <img src="assets/fuelbox-icon.svg" alt="The FuelBox emblem" class="brand-emblem" />
+        <span class="brand-lockup">
+          <small>THE</small>
+          <strong>FUELBOX</strong>
+        </span>
       </a>
 
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
+      <button type="button" class="nav-color-btn" id="openColorEditorBtn" aria-label="Edit website and text colors" aria-expanded="false" aria-controls="colorEditorDrawer">
+        <span aria-hidden="true">&#127912;</span>
+        <span>Edit Colors</span>
       </button>
 
       <nav class="nav-links" id="navLinks" aria-label="Main Navigation">
-        <a href="#top" class="active">Home</a>
-        <a href="#calculator">BMI Calc</a>
-        <a href="#architecture">Plans</a>
-        <a href="#architecture" data-jump-tab="overview">About Us</a>
+        <a href="#home" data-view="home" class="active">Home</a>
+        <a href="#menu" data-view="menu">Menu</a>
+        <a href="#plans" data-view="plans">Plans</a>
+        <a href="#about" data-view="about" data-jump-tab="overview">About Us</a>
       </nav>
-
-      <div class="nav-right">
-        <button type="button" class="btn btn-dark-outline btn-sm editor-launch-btn" id="openEditorBtn">
-          &#9998; Edit Site
-        </button>
-        <a href="#calculator" class="btn btn-coral btn-sm">Calculate BMI</a>
-      </div>
     </div>
   </header>
 
   <main>
-    <!-- 01. HERO + CHOOSE YOUR GOAL (Template 01 Theme) -->
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <div class="page-view active" id="view-home" data-page="home">
+    <!-- 00. FULL-WIDTH TOP VIDEO SHOWCASE -->
+    <section class="hero-video-stage" aria-label="FuelBox Meal Box Preview Video">
+      <video
+        id="introMealVideo"
+        class="hero-intro-video"
+        src="assets/fuelbox-meal-intro.mp4"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        aria-label="FuelBox preview video showing a person ordering and receiving a protein-focused meal"
+      ></video>
+      <div class="hero-video-scrim" aria-hidden="true"></div>
+
+      <div class="container hero-video-overlay">
+        <span class="hero-video-eyebrow">5-SEC PROTEIN MEAL PREVIEW</span>
+        <h2 class="hero-video-title">Fresh High-Protein Meal Box, Delivered Ready to Fuel</h2>
+      </div>
+    </section>
+
+    <!-- 01. HERO + SMART PROTEIN MATCHER -->
     <section class="hero-section">
       <div class="hero-dark-zone">
         <div class="coral-swoosh coral-swoosh-right" aria-hidden="true"></div>
@@ -92,17 +202,16 @@
               goals&mdash;all in one place.
             </p>
             <div class="hero-actions">
-              <a href="#calculator" class="btn btn-coral">
-                Calculate BMI <span aria-hidden="true">&rarr;</span>
+              <a href="#menu" data-view="menu" class="btn btn-coral">
+                This Week&rsquo;s Menu <span aria-hidden="true">&rarr;</span>
               </a>
-              <a href="#architecture" class="btn btn-dark-outline">How It Works</a>
             </div>
           </div>
 
           <div class="hero-center-art">
             <div class="hero-bowl-glow" aria-hidden="true"></div>
             <img
-              src="assets/hero-bowl.svg"
+              src="assets/hero-bowl.jpg"
               alt="FuelBox high-protein balanced meal bowl"
               class="hero-bowl-img"
             />
@@ -114,122 +223,269 @@
               </div>
             </div>
           </div>
-
-          <!-- Right Edge 4-Item Feature Rail -->
-          <aside class="hero-rail" aria-label="Core Features">
-            <a href="#calculator" class="rail-item">
-              <span class="rail-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-                  <path d="M6 3v18M10 7H6M10 12H6M10 17H6M15 4h5v16h-5z"/>
-                </svg>
-              </span>
-              <span>Height &amp; Weight</span>
-            </a>
-            <a href="#calculator" class="rail-item">
-              <span class="rail-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-                  <circle cx="12" cy="12" r="9"/>
-                  <path d="M12 12l4-3M8 16h8"/>
-                </svg>
-              </span>
-              <span>BMI<br/>Calculator</span>
-            </a>
-            <a href="#calculator" class="rail-item">
-              <span class="rail-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-                  <path d="M12 3c4 4 6 7 6 11a6 6 0 11-12 0c0-4 2-7 6-11z"/>
-                </svg>
-              </span>
-              <span>Dieting<br/>Plans</span>
-            </a>
-            <a href="#architecture" class="rail-item">
-              <span class="rail-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-                  <path d="M3 12h4l3-7 4 14 3-7h4"/>
-                </svg>
-              </span>
-              <span>Track<br/>Progress</span>
-            </a>
-          </aside>
         </div>
       </div>
 
       <!-- Curved Coral Divider into Sage Sheet -->
       <div class="hero-wave-wrap" aria-hidden="true">
         <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
-          <path d="M0,18 C360,88 1020,0 1440,64 L1440,90 L0,90 Z" fill="#FF6648" fill-opacity="0.32"/>
+          <path d="M0,18 C360,88 1020,0 1440,64 L1440,90 L0,90 Z" fill="#1f4d36" fill-opacity="0.22"/>
           <path d="M0,42 C380,96 1060,18 1440,76 L1440,90 L0,90 Z" fill="#E7EFE1"/>
         </svg>
       </div>
 
-      <!-- Choose Your Goal 5-Card Strip -->
-      <div class="goal-strip-cream">
+      <!-- Scroll-Triggered Anime Food Trolley & BMI Prompt -->
+      <div class="anime-trolley-section" id="animeTrolleySection">
         <div class="container">
-          <div class="goal-strip-head">
-            <h2>Choose Your Goal</h2>
-            <span class="goal-strip-sub">Select a dieting focus to preset the BMI &amp; calorie engine</span>
-          </div>
+          <div class="white-panel anime-stage-card" id="animeStageCard">
+            <div class="anime-floor-line" aria-hidden="true"></div>
 
-          <div class="goal-cards-row">
-            <button type="button" class="goal-tile" data-hero-goal="gain">
-              <span class="tile-icon icon-coral" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-                  <path d="M6 14a4 4 0 014-4h2l3-4 2 2-2 4h3a2 2 0 012 2v2a4 4 0 01-4 4H9a3 3 0 01-3-3v-3z"/>
-                </svg>
-              </span>
-              <strong>Muscle Gain</strong>
-              <small>Surplus +320 kcal</small>
-            </button>
+            <!-- Moving Rig: Anime Person Dragging the Food Trolley with Cloche -->
+            <div class="anime-walker-rig" id="animeWalkerRig">
+              <svg viewBox="0 0 430 265" class="anime-trolley-svg" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="animeClocheGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#f7fbf4" />
+                    <stop offset="55%" stop-color="#cfe0c6" />
+                    <stop offset="100%" stop-color="#96b28d" />
+                  </linearGradient>
+                  <linearGradient id="animeCartGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#809686" />
+                    <stop offset="50%" stop-color="#dce7df" />
+                    <stop offset="100%" stop-color="#708576" />
+                  </linearGradient>
+                  <linearGradient id="animeHairGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#222d26" />
+                    <stop offset="100%" stop-color="#111713" />
+                  </linearGradient>
+                </defs>
 
-            <button type="button" class="goal-tile" data-hero-goal="lose">
-              <span class="tile-icon icon-amber" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-                  <path d="M12 3s6 6.2 6 10.5a6 6 0 11-12 0C6 9.2 12 3 12 3z"/>
-                </svg>
-              </span>
-              <strong>Fat Loss</strong>
-              <small>Smart -400 kcal</small>
-            </button>
+                <!-- Ground Shadows -->
+                <ellipse cx="148" cy="248" rx="92" ry="7" fill="rgba(30, 42, 34, 0.14)" />
+                <ellipse cx="322" cy="248" rx="44" ry="7" fill="rgba(30, 42, 34, 0.16)" />
 
-            <button type="button" class="goal-tile" data-hero-goal="maintain">
-              <span class="tile-icon icon-lime" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-                  <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>
-                </svg>
-              </span>
-              <strong>Stamina &amp; Tone</strong>
-              <small>High-protein fuel</small>
-            </button>
+                <!-- Food Trolley with Cloche on Top (dragged behind the person) -->
+                <g class="anime-cart-group">
+                  <!-- Steam Wisps from Cloche -->
+                  <path class="anime-steam s1" d="M126 68 C120 56 132 45 125 32" stroke="#1f4d36" stroke-width="2.6" stroke-linecap="round" opacity="0.7" />
+                  <path class="anime-steam s2" d="M144 62 C138 48 150 38 143 24" stroke="#7c9482" stroke-width="2.8" stroke-linecap="round" opacity="0.75" />
+                  <path class="anime-steam s3" d="M162 68 C156 56 168 45 161 32" stroke="#1f4d36" stroke-width="2.6" stroke-linecap="round" opacity="0.7" />
 
-            <button type="button" class="goal-tile" data-hero-goal="maintain">
-              <span class="tile-icon icon-green" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-                  <path d="M12 21s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.5-7 10-7 10z"/>
-                </svg>
-              </span>
-              <strong>General Fitness</strong>
-              <small>Healthy BMI 18.5&ndash;24.9</small>
-            </button>
+                  <!-- Cloche Knob & Dome -->
+                  <path d="M137 78 C137 70 151 70 151 78 Z" fill="#1f4d36" stroke="#1f3827" stroke-width="1.6" />
+                  <path d="M90 132 A54 54 0 0 1 198 132 Z" fill="url(#animeClocheGrad)" stroke="#1f3827" stroke-width="3" />
+                  <path d="M100 124 A44 44 0 0 1 128 88" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" opacity="0.9" />
+                  <line x1="82" y1="134" x2="206" y2="134" stroke="#1f4d36" stroke-width="3.2" stroke-linecap="round" />
 
-            <button type="button" class="goal-tile" data-hero-goal="custom">
-              <span class="tile-icon icon-orange" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-                  <rect x="5" y="3" width="14" height="18" rx="2"/>
-                  <path d="M9 8h6M9 12h6M9 16h4"/>
-                </svg>
-              </span>
-              <strong>Custom Plan</strong>
-              <small>Tailored to BMI</small>
-            </button>
+                  <!-- Trolley Frame & Handle (reaching toward character's hand at x=264, y=132) -->
+                  <path d="M68 136 L76 220" stroke="url(#animeCartGrad)" stroke-width="5" stroke-linecap="round" />
+                  <path d="M216 136 L208 220" stroke="url(#animeCartGrad)" stroke-width="5" stroke-linecap="round" />
+                  <path d="M216 136 L246 126 L264 134" stroke="#506055" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <!-- Top & Bottom Shelves -->
+                  <rect x="64" y="135" width="158" height="10" rx="5" fill="url(#animeCartGrad)" stroke="#1f3827" stroke-width="1.6" />
+                  <rect x="74" y="196" width="138" height="8" rx="4" fill="url(#animeCartGrad)" stroke="#1f3827" stroke-width="1.4" />
+                  <!-- FuelBox Barbell Crest on Cart -->
+                  <g transform="translate(143, 170)">
+                    <rect x="-28" y="-1.5" width="56" height="3" rx="1.5" fill="#1f3827" />
+                    <rect x="-8" y="-3" width="16" height="6" rx="1.5" fill="#1f4d36" />
+                    <rect x="-24" y="-6" width="3.5" height="12" rx="1" fill="#1f3827" />
+                    <rect x="-19" y="-9" width="4" height="18" rx="1" fill="#1f3827" />
+                    <rect x="20.5" y="-6" width="3.5" height="12" rx="1" fill="#1f3827" />
+                    <rect x="15" y="-9" width="4" height="18" rx="1" fill="#1f3827" />
+                  </g>
 
-            <a href="#calculator" class="goal-next-arrow" aria-label="Jump to BMI calculator">
-              <span>&rarr;</span>
-            </a>
+                  <!-- Trolley Wheels -->
+                  <g class="anime-cart-wheel">
+                    <circle cx="88" cy="232" r="14" fill="#1e2a22" stroke="#dce7df" stroke-width="3" />
+                    <line x1="88" y1="221" x2="88" y2="243" stroke="#2b6648" stroke-width="2" />
+                    <line x1="77" y1="232" x2="99" y2="232" stroke="#2b6648" stroke-width="2" />
+                    <circle cx="88" cy="232" r="4" fill="#ffffff" />
+                  </g>
+                  <g class="anime-cart-wheel">
+                    <circle cx="198" cy="232" r="14" fill="#1e2a22" stroke="#dce7df" stroke-width="3" />
+                    <line x1="198" y1="221" x2="198" y2="243" stroke="#2b6648" stroke-width="2" />
+                    <line x1="187" y1="232" x2="209" y2="232" stroke="#2b6648" stroke-width="2" />
+                    <circle cx="198" cy="232" r="4" fill="#ffffff" />
+                  </g>
+                </g>
+
+                <!-- Anime Character Dragging the Food Trolley -->
+                <g class="anime-person-group">
+                  <!-- Back Leg -->
+                  <g class="anime-leg leg-back">
+                    <path d="M312 162 L302 208 L294 238" stroke="#1e2a22" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M286 240 L306 240 C310 240 310 246 304 246 L284 246 Z" fill="#1f4d36" />
+                  </g>
+
+                  <!-- Front Leg -->
+                  <g class="anime-leg leg-front">
+                    <path d="M328 162 L338 206 L344 238" stroke="#2c3d32" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M336 240 L358 240 C362 240 362 246 355 246 L334 246 Z" fill="#1f4d36" />
+                  </g>
+
+                  <!-- Dragging Arm (reaching back to grip trolley handle at 264, 134) -->
+                  <g class="anime-arm-drag">
+                    <path d="M304 108 L282 126 L264 134" stroke="#f2b895" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+                    <circle cx="264" cy="134" r="6" fill="#f2b895" stroke="#c98562" stroke-width="1.2" />
+                  </g>
+
+                  <!-- Torso (FuelBox Uniform Tee + Coral Trim + Apron) -->
+                  <path d="M298 96 C298 90 342 90 344 98 L348 166 C348 172 296 172 296 166 Z" fill="#1e2a22" />
+                  <path d="M304 114 L340 114 L343 168 L301 168 Z" fill="#ffffff" stroke="#c5d6be" stroke-width="1.5" />
+                  <rect x="313" y="128" width="18" height="4" rx="2" fill="#1f4d36" />
+
+                  <!-- Front Arm (friendly gesture / wave when arrived) -->
+                  <g class="anime-arm-front">
+                    <path d="M342 104 L362 126 L372 110" stroke="#f2b895" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" />
+                    <circle cx="373" cy="108" r="5.5" fill="#f2b895" />
+                  </g>
+
+                  <!-- Neck & Anime Head -->
+                  <rect x="314" y="80" width="14" height="16" rx="6" fill="#f2b895" />
+                  <path d="M298 54 C298 30 348 30 348 56 C348 76 336 88 322 88 C308 88 298 76 298 54 Z" fill="#f7c8aa" />
+                  <!-- Anime Ear -->
+                  <ellipse cx="297" cy="62" rx="4" ry="6" fill="#eab390" />
+
+                  <!-- Expressive Anime Hair -->
+                  <path d="M294 56 C292 30 314 18 334 22 C352 25 356 42 352 58 C346 44 336 38 322 40 C312 41 304 49 294 56 Z" fill="url(#animeHairGrad)" />
+                  <path d="M306 24 L314 42 L324 28 L334 44 L346 30" fill="url(#animeHairGrad)" />
+
+                  <!-- Anime Eyes, Blush & Smile -->
+                  <ellipse cx="318" cy="60" rx="4.2" ry="5.5" fill="#1e2a22" />
+                  <circle cx="319.5" cy="58" r="1.7" fill="#ffffff" />
+                  <ellipse cx="337" cy="60" rx="4.2" ry="5.5" fill="#1e2a22" />
+                  <circle cx="338.5" cy="58" r="1.7" fill="#ffffff" />
+                  <!-- Brows -->
+                  <path d="M312 51 Q318 48 323 51" stroke="#1e2a22" stroke-width="2" stroke-linecap="round" />
+                  <path d="M332 51 Q338 48 343 51" stroke="#1e2a22" stroke-width="2" stroke-linecap="round" />
+                  <!-- Subtle Cheek Blush -->
+                  <ellipse cx="311" cy="68" rx="4.5" ry="2.2" fill="#ff7959" opacity="0.45" />
+                  <ellipse cx="342" cy="68" rx="4.5" ry="2.2" fill="#ff7959" opacity="0.45" />
+                  <!-- Cheerful Mouth -->
+                  <path d="M322 73 Q328 79 335 73" stroke="#b94a34" stroke-width="2.2" stroke-linecap="round" />
+
+                  <!-- FuelBox Visor / Chef Cap Accent -->
+                  <path d="M302 36 C306 26 338 24 348 36 L358 42 L338 40 L300 40 Z" fill="#1f4d36" />
+                </g>
+              </svg>
+            </div>
+
+            <!-- Speech Bubble + BMI Calc CTA (appears once character reaches middle) -->
+            <div class="anime-speech-wrap" id="animeSpeechWrap" aria-live="polite">
+              <div class="anime-speech-bubble">
+                <span class="coral-eyebrow">FUELBOX GUIDE</span>
+                <p class="anime-speech-text">&ldquo;Wanna order the food? Calculate your BMI first.&rdquo;</p>
+                <div class="anime-speech-actions">
+                  <a href="#calculator" data-view="calculator" class="btn btn-coral">
+                    BMI Calc &rarr;
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
+    </div>
 
+    <!-- ==================== VIEW 2: WEEKLY MENU ==================== -->
+    <div class="page-view" id="view-menu" data-page="menu" hidden>
+      <section class="menu-section" id="menu">
+        <div class="menu-banner">
+          <div class="container menu-banner-inner">
+            <div>
+              <p class="tracked-eyebrow">WEIGHED TO THE GRAM &bull; MACROS PRINTED ON EVERY BOX</p>
+              <h2>This Week&rsquo;s <span class="coral">Protein Box Menu</span></h2>
+              <p class="banner-sub">
+                5-compartment chef bento rotation cooked fresh Monday to Saturday (kitchen closed Sunday). Digital-scale portioned with exact calories, protein, carbs &amp; fats.
+              </p>
+            </div>
+            <div class="menu-schedule-pills">
+              <span class="menu-meta-chip">&#10004; Mon&ndash;Sat Fresh Rotation</span>
+              <span class="menu-meta-chip">&#9200; Skip/Pause Cutoff: 9 PM Prior</span>
+              <span class="menu-meta-chip">&#127793; Zero Artificial Enhancers</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-body">
+          <div class="container">
+            <!-- Day & Dietary Filter Bar -->
+            <div class="white-panel menu-controls-panel">
+              <div class="menu-day-row" role="tablist" aria-label="Menu Day of Week">
+                <button type="button" class="menu-day-btn active" data-menu-day="mon">Mon</button>
+                <button type="button" class="menu-day-btn" data-menu-day="tue">Tue</button>
+                <button type="button" class="menu-day-btn" data-menu-day="wed">Wed</button>
+                <button type="button" class="menu-day-btn" data-menu-day="thu">Thu</button>
+                <button type="button" class="menu-day-btn" data-menu-day="fri">Fri</button>
+                <button type="button" class="menu-day-btn" data-menu-day="sat">Sat</button>
+              </div>
+
+              <div class="menu-filters-right">
+                <div class="menu-filter-group" role="group" aria-label="Dietary Track">
+                  <button type="button" class="menu-filter-btn active" data-menu-diet="all">All Diets</button>
+                  <button type="button" class="menu-filter-btn" data-menu-diet="nonveg">Non-Veg</button>
+                  <button type="button" class="menu-filter-btn" data-menu-diet="veg">Pure Veg</button>
+                  <button type="button" class="menu-filter-btn" data-menu-diet="egg">Eggitarian</button>
+                </div>
+
+                <div class="menu-filter-group" role="group" aria-label="Meal Slot">
+                  <button type="button" class="menu-slot-btn active" data-menu-slot="all">All Slots</button>
+                  <button type="button" class="menu-slot-btn" data-menu-slot="lunch">Lunch</button>
+                  <button type="button" class="menu-slot-btn" data-menu-slot="dinner">Dinner</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Daily Fuel Tray Summary Bar -->
+            <div class="coral-tray-bar" id="dailyFuelTray" aria-live="polite">
+              <div class="tray-summary-left">
+                <span class="tray-kicker">YOUR DAILY FUEL TRAY (<strong id="trayCount">0</strong> ITEMS)</span>
+                <div class="tray-macro-totals">
+                  <span>Calories: <strong id="trayCalories">0 kcal</strong></span>
+                  <span>Protein: <strong id="trayProtein">0 g</strong></span>
+                  <span>Carbs: <strong id="trayCarbs">0 g</strong></span>
+                  <span>Fats: <strong id="trayFats">0 g</strong></span>
+                </div>
+                <small class="tray-target-note" id="trayTargetNote">
+                  Pick Lunch, Dinner, or Cold-Pressed Juices below to match your daily protein target.
+                </small>
+              </div>
+              <div class="tray-summary-actions">
+                <button type="button" class="btn btn-sm tray-clear-btn" id="trayClearBtn">Clear</button>
+                <a
+                  id="trayWaBtn"
+                  href="https://wa.me/917810029931"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-sm tray-order-btn"
+                >
+                  Order Tray on WhatsApp &rarr;
+                </a>
+              </div>
+            </div>
+
+            <!-- Rotating Protein Box Cards Grid -->
+            <div class="menu-boxes-grid" id="menuBoxesGrid"></div>
+
+            <!-- Cold-Pressed Juices & Protein Add-Ons -->
+            <div class="menu-addons-wrap">
+              <div class="menu-addons-head">
+                <div>
+                  <span class="coral-eyebrow">NATURAL ADD-ONS &bull; ZERO ADDED SUGAR</span>
+                  <h3>Cold-Pressed Juices &amp; Extra Protein Boosters</h3>
+                </div>
+                <span class="menu-addons-sub">Tap any add-on to include it in your Daily Fuel Tray</span>
+              </div>
+              <div class="addons-grid" id="menuAddonsGrid"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== VIEW 3: BMI CALCULATOR ==================== -->
+    <div class="page-view" id="view-calculator" data-page="calculator" hidden>
     <!-- 02. INTERACTIVE HEIGHT, WEIGHT & BMI CALCULATOR -->
     <section class="calc-section" id="calculator">
       <div class="calc-dark-banner">
@@ -315,22 +571,22 @@
                     </defs>
 
                     <!-- Target Aura Ring -->
-                    <ellipse cx="90" cy="232" rx="68" ry="13" fill="rgba(255, 84, 54, 0.16)"/>
+                    <ellipse cx="90" cy="232" rx="68" ry="13" fill="rgba(31, 77, 54, 0.16)"/>
 
                     <!-- Weighing Scale Platform -->
-                    <rect x="20" y="220" width="140" height="25" rx="8" fill="url(#scalePadGrad)" stroke="#FF5436" stroke-width="1.5"/>
+                    <rect x="20" y="220" width="140" height="25" rx="8" fill="url(#scalePadGrad)" stroke="#1f4d36" stroke-width="1.5"/>
                     <rect x="36" y="225" width="108" height="15" rx="4" fill="#FFFFFF" stroke="#C3D3B8" stroke-width="1"/>
-                    <text x="90" y="235.5" text-anchor="middle" fill="#FF5436" font-family="Outfit, sans-serif" font-size="8.8" font-weight="800" id="scaleLcdText">175 CM &bull; 68.5 KG</text>
+                    <text x="90" y="235.5" text-anchor="middle" fill="#1f4d36" font-family="Outfit, sans-serif" font-size="8.8" font-weight="800" id="scaleLcdText">175 CM &bull; 68.5 KG</text>
 
                     <!-- Standing Mannequin Scaled from Feet (y=220) -->
                     <g id="mannequinHeightGroup" transform="translate(90, 220) scale(1, 0.88)">
                       <g transform="translate(0, -210)">
                         <!-- Head Caliper Laser Line -->
-                        <line x1="-68" y1="10" x2="68" y2="10" stroke="#FF5436" stroke-opacity="0.6" stroke-width="1.5" stroke-dasharray="4 3"/>
-                        <circle cx="-68" cy="10" r="2.8" fill="#FF5436"/>
+                        <line x1="-68" y1="10" x2="68" y2="10" stroke="#1f4d36" stroke-opacity="0.6" stroke-width="1.5" stroke-dasharray="4 3"/>
+                        <circle cx="-68" cy="10" r="2.8" fill="#1f4d36"/>
 
                         <!-- Head & Neck -->
-                        <circle cx="0" cy="26" r="15" fill="url(#mannequinGrad)" stroke="#FF5436" stroke-opacity="0.7" stroke-width="1.5"/>
+                        <circle cx="0" cy="26" r="15" fill="url(#mannequinGrad)" stroke="#1f4d36" stroke-opacity="0.7" stroke-width="1.5"/>
                         <rect x="-5" y="40" width="10" height="10" rx="4" fill="#C4D5BA"/>
 
                         <!-- Arms -->
@@ -339,9 +595,9 @@
 
                         <!-- Torso -->
                         <g id="mannequinTorsoGroup">
-                          <path d="M-24 52 C-24 47 24 47 24 52 L20 118 C20 124 -20 124 -20 118 Z" fill="url(#mannequinGrad)" stroke="#FF5436" stroke-opacity="0.7" stroke-width="1.5"/>
-                          <line x1="-13" y1="74" x2="13" y2="74" stroke="#FF5436" stroke-opacity="0.45" stroke-width="1.5" stroke-linecap="round"/>
-                          <circle cx="0" cy="92" r="3" fill="#FF5436" opacity="0.85"/>
+                          <path d="M-24 52 C-24 47 24 47 24 52 L20 118 C20 124 -20 124 -20 118 Z" fill="url(#mannequinGrad)" stroke="#1f4d36" stroke-opacity="0.7" stroke-width="1.5"/>
+                          <line x1="-13" y1="74" x2="13" y2="74" stroke="#1f4d36" stroke-opacity="0.45" stroke-width="1.5" stroke-linecap="round"/>
+                          <circle cx="0" cy="92" r="3" fill="#1f4d36" opacity="0.85"/>
                         </g>
 
                         <!-- Pelvis & Standing Legs -->
@@ -504,11 +760,305 @@
                 <img src="assets/meal-balanced.svg" alt="Recommended FuelBox meal" />
               </div>
             </div>
+
+            <div class="calc-next-bar">
+              <span>Ready to turn these macros into daily meal boxes?</span>
+              <a href="#plans" data-view="plans" class="btn btn-coral btn-sm">View Available Plans &rarr;</a>
+            </div>
           </div>
         </div>
       </div>
     </section>
+    </div>
 
+    <!-- ==================== VIEW 4: PLANS ==================== -->
+    <div class="page-view" id="view-plans" data-page="plans" hidden>
+    <section class="plans-section" id="plans">
+      <div class="plans-banner">
+        <div class="container plans-banner-inner">
+          <div>
+            <p class="tracked-eyebrow">WE DON&rsquo;T COUNT MEALS &bull; WE COUNT PROTEIN</p>
+            <h2>Choose Your <span class="coral">FuelBox Meal Plan</span></h2>
+            <p class="banner-sub">
+              Single-day trial boxes, 6-day weekly rotations (Mon&ndash;Sat), or 26-day monthly plans with 11% savings and 9 PM single-tap pause/skip.
+            </p>
+          </div>
+          <div class="plans-toggles-stack">
+            <div class="unit-pill-control plan-cadence-toggle" role="group" aria-label="Plan Duration">
+              <button type="button" class="unit-btn cadence-btn" data-cadence="trial">1-Day Trial</button>
+              <button type="button" class="unit-btn cadence-btn active" data-cadence="weekly">Weekly (6 Days)</button>
+              <button type="button" class="unit-btn cadence-btn" data-cadence="monthly">Monthly (26 Days &bull; -11%)</button>
+            </div>
+            <div class="unit-pill-control plan-freq-toggle" role="group" aria-label="Meals per day">
+              <button type="button" class="unit-btn freq-btn active" data-freq="1meal">1 Box / Day</button>
+              <button type="button" class="unit-btn freq-btn" data-freq="2meals">2 Boxes / Day (Lunch + Dinner)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="plans-body">
+        <div class="container">
+          <!-- Single-Plan Interactive Carousel (View 1 Plan at a Time) -->
+          <div class="plans-carousel-shell" id="plansCarousel" aria-roledescription="carousel" aria-label="FuelBox Meal Plans">
+            <div class="plans-carousel-topbar">
+              <div class="plans-step-pills" role="tablist" aria-label="Select FuelBox Plan">
+                <button type="button" class="plan-step-pill active" role="tab" aria-selected="true" data-plan-index="0">
+                  <span class="pill-num">01</span>
+                  <span>Lean Cut</span>
+                </button>
+                <button type="button" class="plan-step-pill" role="tab" aria-selected="false" data-plan-index="1">
+                  <span class="pill-num">02</span>
+                  <span>Balanced Fuel</span>
+                </button>
+                <button type="button" class="plan-step-pill" role="tab" aria-selected="false" data-plan-index="2">
+                  <span class="pill-num">03</span>
+                  <span>Muscle Bulk</span>
+                </button>
+              </div>
+
+              <div class="plans-carousel-meta">
+                <span class="plans-slide-hint">Swipe / drag card or click arrows</span>
+                <span class="plans-counter-badge" id="plansCounterBadge">01 / 03</span>
+              </div>
+            </div>
+
+            <div class="plans-stage-wrap">
+              <button
+                type="button"
+                class="plans-nav-arrow plans-nav-prev"
+                id="plansPrevBtn"
+                aria-label="Previous meal plan"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 18l-6-6 6-6" />
+                </svg>
+              </button>
+
+              <div class="plans-carousel-viewport" id="plansViewport" tabindex="0">
+                <div class="plans-carousel-track" id="plansTrack">
+                  <!-- Plan 1: Fat Loss / Lean Cut -->
+                  <article class="white-panel plan-card plan-spotlight-card" data-plan-slide="0" aria-hidden="false">
+                    <div class="plan-visual-stage plan-stage-cut">
+                      <div class="plan-stage-head">
+                        <span class="plan-tier-badge tier-cut">FAT LOSS &bull; CUT</span>
+                        <span class="plan-slide-tag">PLAN 01</span>
+                      </div>
+                      <div class="plan-art-frame">
+                        <div class="plan-art-halo" aria-hidden="true"></div>
+                        <img src="assets/plan-lean-cut.jpg" alt="Lean Cut high-protein 5-compartment bento meal box" class="plan-card-img" />
+                      </div>
+                      <div class="plan-macro-bars" aria-label="Macro split breakdown">
+                        <div class="macro-bar-item">
+                          <div class="macro-bar-label"><span>Protein</span><strong>42%</strong></div>
+                          <div class="macro-bar-track"><span style="width: 84%"></span></div>
+                        </div>
+                        <div class="macro-bar-item">
+                          <div class="macro-bar-label"><span>Complex Carbs</span><strong>34%</strong></div>
+                          <div class="macro-bar-track"><span style="width: 62%"></span></div>
+                        </div>
+                        <div class="macro-bar-item">
+                          <div class="macro-bar-label"><span>Clean Fats</span><strong>24%</strong></div>
+                          <div class="macro-bar-track"><span style="width: 46%"></span></div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="plan-details-col">
+                      <div class="plan-title-group">
+                        <span class="plan-kicker">PRECISION CALORIE DEFICIT</span>
+                        <h3>Lean Cut Box</h3>
+                        <p class="plan-card-desc">
+                          Smart calorie-deficit bowls engineered to keep daily protein high while shedding stubborn body fat without energy crashes.
+                        </p>
+                      </div>
+
+                      <div class="plan-macro-row">
+                        <div><small>Daily Target</small><strong>1,650 &ndash; 1,850 kcal</strong></div>
+                        <div><small>Protein Focus</small><strong>130g+ / day</strong></div>
+                        <div><small>Cycle Mode</small><strong class="plan-cycle-value">Weekly (6 Days)</strong></div>
+                        <div><small>Daily Box Format</small><strong class="plan-box-value">1 Box / Day</strong></div>
+                      </div>
+
+                      <ul class="plan-perks">
+                        <li>Tandoori &amp; Herb Chicken or Tofu Power Bowls</li>
+                        <li>High-fiber greens, quinoa &amp; measured dressings</li>
+                        <li><span class="plan-cadence-note" data-trial="1-day zero-commitment taste test box" data-weekly="6-day Mon–Sat cycle • Single-tap 9 PM pause/skip" data-monthly="26-day cycle • Save 11% + dedicated macro support">6-day Mon&ndash;Sat cycle &bull; Single-tap 9 PM pause/skip</span></li>
+                      </ul>
+
+                      <div class="plan-card-actions">
+                        <button type="button" class="btn btn-coral btn-sm plan-calibrate-btn" data-plan-goal="lose">Calibrate for Cut &rarr;</button>
+                        <a href="https://wa.me/917810029931?text=Hi%20FuelBox%2C%20I%20would%20like%20details%20about%20the%20Lean%20Cut%20Box%20plan." target="_blank" rel="noopener noreferrer" class="btn btn-dark-outline btn-sm plan-wa-order" data-plan-name="Lean Cut Box">Order via WhatsApp</a>
+                      </div>
+                    </div>
+                  </article>
+
+                  <!-- Plan 2: Balanced Fuel -->
+                  <article class="white-panel plan-card plan-spotlight-card plan-card-featured" data-plan-slide="1" aria-hidden="true">
+                    <div class="plan-visual-stage plan-stage-balanced">
+                      <div class="plan-stage-head">
+                        <span class="plan-tier-badge tier-balanced">MOST POPULAR &bull; MAINTAIN</span>
+                        <span class="plan-slide-tag">PLAN 02</span>
+                      </div>
+                      <div class="plan-art-frame">
+                        <div class="plan-art-halo" aria-hidden="true"></div>
+                        <img src="assets/plan-balanced-fuel.jpg" alt="Balanced Fuel 5-compartment bento meal box" class="plan-card-img" />
+                      </div>
+                      <div class="plan-macro-bars" aria-label="Macro split breakdown">
+                        <div class="macro-bar-item">
+                          <div class="macro-bar-label"><span>Protein</span><strong>35%</strong></div>
+                          <div class="macro-bar-track"><span style="width: 74%"></span></div>
+                        </div>
+                        <div class="macro-bar-item">
+                          <div class="macro-bar-label"><span>Complex Carbs</span><strong>42%</strong></div>
+                          <div class="macro-bar-track"><span style="width: 82%"></span></div>
+                        </div>
+                        <div class="macro-bar-item">
+                          <div class="macro-bar-label"><span>Clean Fats</span><strong>23%</strong></div>
+                          <div class="macro-bar-track"><span style="width: 48%"></span></div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="plan-details-col">
+                      <div class="plan-title-group">
+                        <span class="plan-kicker">ALL-DAY METABOLIC BALANCE</span>
+                        <h3>Balanced Fuel Box</h3>
+                        <p class="plan-card-desc">
+                          Steady everyday nutrition pairing clean protein, slow-digesting carbs, and healthy fats for busy workdays and gym consistency.
+                        </p>
+                      </div>
+
+                      <div class="plan-macro-row">
+                        <div><small>Daily Target</small><strong>2,100 &ndash; 2,300 kcal</strong></div>
+                        <div><small>Protein Focus</small><strong>125g+ / day</strong></div>
+                        <div><small>Cycle Mode</small><strong class="plan-cycle-value">Weekly (6 Days)</strong></div>
+                        <div><small>Daily Box Format</small><strong class="plan-box-value">1 Box / Day</strong></div>
+                      </div>
+
+                      <ul class="plan-perks">
+                        <li>Greek Herb, Peri-Peri &amp; Roasted Bowl rotation</li>
+                        <li>Aligned with healthy BMI (18.5&ndash;24.9) maintenance</li>
+                        <li><span class="plan-cadence-note" data-trial="1-day zero-commitment taste test box" data-weekly="6-day Mon–Sat cycle • Free Coimbatore delivery" data-monthly="26-day cycle • Save 11% + priority lunch & dinner slots">6-day Mon&ndash;Sat cycle &bull; Free Coimbatore delivery</span></li>
+                      </ul>
+
+                      <div class="plan-card-actions">
+                        <button type="button" class="btn btn-coral btn-sm plan-calibrate-btn" data-plan-goal="maintain">Calibrate Balanced &rarr;</button>
+                        <a href="https://wa.me/917810029931?text=Hi%20FuelBox%2C%20I%20would%20like%20details%20about%20the%20Balanced%20Fuel%20Box%20plan." target="_blank" rel="noopener noreferrer" class="btn btn-dark-outline btn-sm plan-wa-order" data-plan-name="Balanced Fuel Box">Order via WhatsApp</a>
+                      </div>
+                    </div>
+                  </article>
+
+                  <!-- Plan 3: Muscle Gain / Bulk -->
+                  <article class="white-panel plan-card plan-spotlight-card" data-plan-slide="2" aria-hidden="true">
+                    <div class="plan-visual-stage plan-stage-gain">
+                      <div class="plan-stage-head">
+                        <span class="plan-tier-badge tier-gain">MUSCLE GAIN &bull; SURPLUS</span>
+                        <span class="plan-slide-tag">PLAN 03</span>
+                      </div>
+                      <div class="plan-art-frame">
+                        <div class="plan-art-halo" aria-hidden="true"></div>
+                        <img src="assets/plan-muscle-bulk.jpg" alt="Muscle Bulk double-protein 5-compartment bento meal box" class="plan-card-img" />
+                      </div>
+                      <div class="plan-macro-bars" aria-label="Macro split breakdown">
+                        <div class="macro-bar-item">
+                          <div class="macro-bar-label"><span>Protein</span><strong>40%</strong></div>
+                          <div class="macro-bar-track"><span style="width: 88%"></span></div>
+                        </div>
+                        <div class="macro-bar-item">
+                          <div class="macro-bar-label"><span>Complex Carbs</span><strong>40%</strong></div>
+                          <div class="macro-bar-track"><span style="width: 80%"></span></div>
+                        </div>
+                        <div class="macro-bar-item">
+                          <div class="macro-bar-label"><span>Clean Fats</span><strong>20%</strong></div>
+                          <div class="macro-bar-track"><span style="width: 42%"></span></div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="plan-details-col">
+                      <div class="plan-title-group">
+                        <span class="plan-kicker">CLEAN HYPERTROPHY SURPLUS</span>
+                        <h3>Muscle Bulk Box</h3>
+                        <p class="plan-card-desc">
+                          Clean +320 kcal surplus bowls loaded with extra lean protein and complex recovery carbs to fuel hypertrophy and strength training.
+                        </p>
+                      </div>
+
+                      <div class="plan-macro-row">
+                        <div><small>Daily Target</small><strong>2,600 &ndash; 2,900 kcal</strong></div>
+                        <div><small>Protein Focus</small><strong>155g+ / day</strong></div>
+                        <div><small>Cycle Mode</small><strong class="plan-cycle-value">Weekly (6 Days)</strong></div>
+                        <div><small>Daily Box Format</small><strong class="plan-box-value">1 Box / Day</strong></div>
+                      </div>
+
+                      <ul class="plan-perks">
+                        <li>Double-protein portions with nutrient-dense sides</li>
+                        <li>Clean whole foods&mdash;zero empty sugars or fillers</li>
+                        <li><span class="plan-cadence-note" data-trial="1-day zero-commitment taste test box" data-weekly="6-day Mon–Sat cycle • Printed macro label on every box" data-monthly="26-day cycle • Save 11% + WhatsApp macro coach">6-day Mon&ndash;Sat cycle &bull; Printed macro label on every box</span></li>
+                      </ul>
+
+                      <div class="plan-card-actions">
+                        <button type="button" class="btn btn-coral btn-sm plan-calibrate-btn" data-plan-goal="gain">Calibrate for Gain &rarr;</button>
+                        <a href="https://wa.me/917810029931?text=Hi%20FuelBox%2C%20I%20would%20like%20details%20about%20the%20Muscle%20Bulk%20Box%20plan." target="_blank" rel="noopener noreferrer" class="btn btn-dark-outline btn-sm plan-wa-order" data-plan-name="Muscle Bulk Box">Order via WhatsApp</a>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                class="plans-nav-arrow plans-nav-next"
+                id="plansNextBtn"
+                aria-label="Next meal plan"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 18l6-6-6-6" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="plans-carousel-footer">
+              <div class="plans-dots" role="tablist" aria-label="Plan slides">
+                <button type="button" class="plans-dot active" data-plan-index="0" aria-label="Show Lean Cut Box"></button>
+                <button type="button" class="plans-dot" data-plan-index="1" aria-label="Show Balanced Fuel Box"></button>
+                <button type="button" class="plans-dot" data-plan-index="2" aria-label="Show Muscle Bulk Box"></button>
+              </div>
+              <button type="button" class="btn btn-dark-outline btn-sm plans-next-text-btn" id="plansNextTextBtn">
+                Next Plan &rarr;
+              </button>
+            </div>
+          </div>
+
+          <div class="white-panel plans-promise-bar">
+            <div>
+              <span class="coral-eyebrow">SUBSCRIPTION FLEXIBILITY</span>
+              <h4>Every FuelBox Plan Includes</h4>
+            </div>
+            <div class="plans-promise-items">
+              <span>&#10004; Delivery fees included (Coimbatore)</span>
+              <span>&#10004; 9 PM previous-night skip/pause cutoff</span>
+              <span>&#10004; 2nd meal discount on 2-box daily plans</span>
+              <span>&#10004; Printed digital-scale macros on every box</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <!-- ==================== VIEW 4: ABOUT US ==================== -->
+    <div class="page-view" id="view-about" data-page="about" hidden>
+    <div class="about-banner">
+      <div class="container">
+        <p class="tracked-eyebrow">EAT SMART &bull; TRAIN HARD &bull; LIVE WELL</p>
+        <h2>About <span class="coral">The FuelBox</span></h2>
+        <p class="banner-sub">
+          Coimbatore&rsquo;s fitness-first food delivery platform&mdash;combining anthropometric BMI science with fresh, protein-counted meal boxes.
+        </p>
+      </div>
+    </div>
     <!-- 04. PROJECT INFO & SYSTEM ARCHITECTURE (Template 04 Tabbed Overview Theme) -->
     <section class="arch-section" id="architecture">
       <div class="container">
@@ -579,140 +1129,155 @@
         </div>
       </div>
     </section>
+    </div>
   </main>
 
-  <footer class="site-footer" id="contact">
+  <footer class="site-footer" id="siteFooter">
     <div class="container footer-grid">
-      <!-- Column 1: Brand & Tagline -->
-      <div class="footer-col footer-brand-col">
-        <a href="#top" class="brand brand-stacked brand-stacked-lg" aria-label="The FuelBox Home">
-          <svg class="brand-emblem" viewBox="0 0 120 120" fill="none" overflow="visible" aria-hidden="true">
-            <g class="cloche-lid">
-              <path d="M53.5 16 C53.5 10.5 66.5 10.5 66.5 16 Z" fill="#1B3222"/>
-              <path d="M16 58 A44 44 0 0 1 104 58" stroke="#1B3222" stroke-width="3.2" stroke-linecap="round"/>
-              <path d="M22.5 52 A38 38 0 0 1 46 23.5" stroke="#1B3222" stroke-width="2.2" stroke-linecap="round"/>
-            </g>
-            <g stroke="#354B3B" stroke-width="2.3" stroke-linecap="round">
-              <path d="M47 48 C44 43 50 38 47 33"/>
-              <path d="M60 46 C57 41 63 36 60 31"/>
-              <path d="M73 48 C70 43 76 38 73 33"/>
-            </g>
-            <path d="M17 62 A43 43 0 0 0 42 100" stroke="#1B3222" stroke-width="2.2" stroke-linecap="round"/>
-            <path d="M103 62 A43 43 0 0 1 78 100" stroke="#1B3222" stroke-width="2.2" stroke-linecap="round"/>
-            <line x1="15" y1="60" x2="105" y2="60" stroke="#1B3222" stroke-width="2.8" stroke-linecap="round"/>
-            <g fill="#1B3222">
-              <rect x="26" y="75.5" width="68" height="2.8" rx="1.4"/>
-              <rect x="52" y="73.5" width="16" height="6.8" rx="1.5"/>
-              <rect x="49" y="71.5" width="2.8" height="10.8" rx="1"/>
-              <rect x="68.2" y="71.5" width="2.8" height="10.8" rx="1"/>
-              <rect x="30" y="71" width="3.5" height="12" rx="1"/>
-              <rect x="35" y="68" width="4" height="18" rx="1"/>
-              <rect x="40.5" y="65" width="4.5" height="24" rx="1.2"/>
-              <rect x="86.5" y="71" width="3.5" height="12" rx="1"/>
-              <rect x="81" y="68" width="4" height="18" rx="1"/>
-              <rect x="75" y="65" width="4.5" height="24" rx="1.2"/>
-            </g>
-            <text x="60" y="103.5" text-anchor="middle" fill="#1B3222" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" font-weight="500" letter-spacing="1.6">THE</text>
-          </svg>
-          <span class="brand-stacked-word">FUELBOX</span>
-          <span class="brand-stacked-bar" aria-hidden="true"></span>
+      <!-- Brand Column -->
+      <div class="footer-brand-col">
+        <a href="#home" data-view="home" class="footer-brand" aria-label="The FuelBox Home">
+          <img src="assets/fuelbox-icon.svg" alt="The FuelBox emblem" class="footer-brand-emblem" />
+          <span class="footer-brand-wordmark">FUELBOX</span>
         </a>
-        <p class="footer-tagline-lead">Eat Smart. Train Hard. Live Well.</p>
-        <p class="footer-note">First fitness-first food delivery platform.</p>
+        <p class="footer-tagline">Eat Smart. Train Hard. Live Well.</p>
+        <p class="footer-subline">First fitness-first food delivery platform.</p>
       </div>
 
-      <!-- Column 2: Quick Links -->
+      <!-- Company Column -->
       <div class="footer-col">
-        <h4 class="footer-heading">QUICK LINKS</h4>
+        <h4 class="footer-heading">COMPANY</h4>
         <ul class="footer-list">
-          <li><a href="#architecture">Terms &amp; Conditions</a></li>
-          <li><a href="#architecture">Refund Policy</a></li>
-          <li><a href="#architecture">Privacy Policy</a></li>
-          <li><a href="#architecture">Delivery Policy</a></li>
+          <li><a href="#menu" data-view="menu">Menu</a></li>
+          <li><a href="#plans" data-view="plans">Plans</a></li>
+          <li><a href="#topic-articles" data-footer-topic="articles">Articles</a></li>
+          <li><a href="#about" data-view="about">About</a></li>
+          <li><a href="#topic-contact" data-footer-topic="contact">Contact</a></li>
+          <li><a href="#topic-faq" data-footer-topic="faq">FAQ</a></li>
         </ul>
       </div>
 
-      <!-- Column 3: Support -->
+      <!-- Quick Links Column -->
+      <div class="footer-col">
+        <h4 class="footer-heading">QUICK LINKS</h4>
+        <ul class="footer-list">
+          <li><a href="#topic-terms" data-footer-topic="terms">Terms &amp; Conditions</a></li>
+          <li><a href="#topic-refund" data-footer-topic="refund">Refund Policy</a></li>
+          <li><a href="#topic-privacy" data-footer-topic="privacy">Privacy Policy</a></li>
+          <li><a href="#topic-delivery" data-footer-topic="delivery">Delivery Policy</a></li>
+        </ul>
+      </div>
+
+      <!-- Support Column -->
       <div class="footer-col">
         <h4 class="footer-heading">SUPPORT</h4>
-        <ul class="footer-list footer-support-list">
+        <ul class="footer-list footer-icon-list">
           <li>
-            <span class="footer-ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <rect x="3" y="5" width="18" height="14" rx="2"/>
-                <path d="M3 7l9 6 9-6"/>
+            <a href="mailto:support@thefuelbox.in">
+              <svg class="footer-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="M3 7l9 6 9-6" />
               </svg>
-            </span>
-            <a href="mailto:support@thefuelbox.in">support@thefuelbox.in</a>
+              <span>support@thefuelbox.in</span>
+            </a>
           </li>
           <li>
-            <span class="footer-ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>
+            <a href="tel:+917810029931">
+              <svg class="footer-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.12.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0122 16.92z" />
               </svg>
-            </span>
-            <a href="tel:+917810029931">+91 7810029931</a>
+              <span>+91 7810029931</span>
+            </a>
           </li>
           <li class="footer-address-item">
             <button type="button" class="footer-address-btn" id="openMapsBtn" aria-label="Open address in Google Maps or Apple Maps">
-              <span class="footer-ico" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <path d="M12 21s-6-5.6-6-10a6 6 0 1112 0c0 4.4-6 10-6 10z"/>
-                  <circle cx="12" cy="11" r="2.2"/>
-                </svg>
-              </span>
-              <span>
-                The Fuel Box<br/>
-                14 A2, Masakalipalayam Road, Metha Layout,<br/>
-                Peelamedu, Coimbatore &ndash; 641004
-              </span>
+              <svg class="footer-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M12 21s-6-5.33-6-10a6 6 0 1112 0c0 4.67-6 10-6 10z" />
+                <circle cx="12" cy="11" r="2.2" />
+              </svg>
+              <address>
+                The Fuel Box<br />
+                14 A2, Masakalipalayam Road,<br />
+                Metha Layout,<br />
+                Peelamedu, Coimbatore &ndash;<br />
+                641004
+              </address>
             </button>
           </li>
         </ul>
       </div>
 
-      <!-- Column 4: Follow Us -->
+      <!-- Questions / Social Column -->
       <div class="footer-col">
-        <h4 class="footer-heading">FOLLOW US</h4>
-        <ul class="footer-list footer-social-list">
+        <h4 class="footer-heading">QUESTIONS</h4>
+        <ul class="footer-list footer-icon-list">
           <li>
-            <a href="https://www.instagram.com/thefuelbox.in/" target="_blank" rel="noopener noreferrer" class="footer-social-link">
-              <span class="footer-ico" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <rect x="3" y="3" width="18" height="18" rx="5"/>
-                  <circle cx="12" cy="12" r="4"/>
-                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
-                </svg>
-              </span>
+            <a href="#topic-instagram" data-footer-topic="instagram">
+              <svg class="footer-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+              </svg>
               <span>Instagram</span>
             </a>
           </li>
           <li>
-            <a href="https://wa.me/917810029931" target="_blank" rel="noopener noreferrer" class="footer-social-link">
-              <span class="footer-ico" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <path d="M12 3a9 9 0 00-7.8 13.5L3 21l4.7-1.2A9 9 0 1012 3z"/>
-                  <path d="M9.5 8.8c.2-.4.4-.4.6-.4h.5c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .4-.1.6l-.4.5a7.5 7.5 0 003.4 3.4l.5-.4c.2-.1.4-.2.6-.1l1.5.6c.3.1.4.3.4.5v.5c0 .2 0 .4-.4.6-.4.2-1.3.5-2.6 0-1.5-.6-3.7-2.2-4.9-4.5-.6-1.2-.3-2.1-.1-2.5z"/>
-                </svg>
-              </span>
+            <a href="https://wa.me/917810029931" target="_blank" rel="noopener noreferrer">
+              <svg class="footer-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M21 11.5a8.5 8.5 0 01-12.55 7.47L3 20.5l1.58-5.2A8.5 8.5 0 1121 11.5z" />
+                <path d="M9.5 9.2c.2-.4.4-.4.6-.4h.5c.2 0 .4.1.5.4l.6 1.4c.1.2.1.4 0 .5l-.4.5c-.1.1-.2.3-.1.5.4.8 1.1 1.5 1.9 1.9.2.1.4 0 .5-.1l.5-.4c.1-.1.3-.1.5 0l1.4.6c.3.1.4.3.4.5v.5c0 .2 0 .4-.4.6-.5.3-1.5.5-2.9-.1-1.6-.7-3.3-2.4-4-4-.6-1.4-.4-2.4-.1-2.9z" />
+              </svg>
               <span>WhatsApp</span>
             </a>
           </li>
           <li>
-            <a href="https://www.linkedin.com/company/the-fuel-box/" target="_blank" rel="noopener noreferrer" class="footer-social-link">
-              <span class="footer-ico" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <rect x="3" y="3" width="18" height="18" rx="3"/>
-                  <path d="M8 10v6M8 7.5v.1M12 16v-6M12 12a2.5 2.5 0 015 0v4"/>
-                </svg>
-              </span>
+            <a href="#topic-linkedin" data-footer-topic="linkedin">
+              <svg class="footer-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="3" />
+                <path d="M8 11v5M8 8v.01M12 16v-5M12 13a2 2 0 014 0v3" />
+              </svg>
               <span>LinkedIn</span>
             </a>
           </li>
         </ul>
       </div>
     </div>
+
+    <div class="container footer-bottom-bar">
+      <p class="footer-note">&copy; The Fuel Box &bull; Coimbatore, India &bull; <a href="https://thefuelbox.in/" target="_blank" rel="noopener noreferrer">thefuelbox.in</a></p>
+      <span class="footer-tip">Click any topic above to view full details &amp; policies</span>
+    </div>
   </footer>
+  </div>
+
+  <!-- Footer Topic & Policy Detail Modal -->
+  <div class="topic-modal-backdrop" id="topicModalBackdrop" hidden>
+    <div class="topic-modal" id="topicModal" role="dialog" aria-modal="true" aria-labelledby="topicModalTitle">
+      <div class="topic-modal-head">
+        <div>
+          <span class="coral-eyebrow" id="topicModalCategory">COMPANY</span>
+          <h3 id="topicModalTitle">Menu</h3>
+        </div>
+        <button type="button" class="topic-modal-close" id="topicModalClose" aria-label="Close topic details">&times;</button>
+      </div>
+
+      <div class="topic-modal-pills" id="topicModalPills" role="tablist" aria-label="FuelBox Topics"></div>
+
+      <div class="topic-modal-body">
+        <p class="topic-modal-lead" id="topicModalLead"></p>
+        <div class="topic-detail-grid" id="topicModalDetails"></div>
+      </div>
+
+      <div class="topic-modal-foot">
+        <a href="https://thefuelbox.in/" target="_blank" rel="noopener noreferrer" class="btn btn-coral btn-sm">
+          Visit Official Site (thefuelbox.in) &rarr;
+        </a>
+        <a href="https://wa.me/917810029931" target="_blank" rel="noopener noreferrer" class="btn btn-dark-outline btn-sm topic-wa-btn">
+          Chat on WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
 
   <!-- Choose Maps App Modal -->
   <div class="maps-modal-backdrop" id="mapsModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="mapsModalTitle">
@@ -722,7 +1287,7 @@
           <span class="coral-eyebrow">OPEN LOCATION</span>
           <h3 id="mapsModalTitle">Choose Your Maps App</h3>
         </div>
-        <button type="button" class="editor-close-btn" id="closeMapsBtn" aria-label="Close Maps Selector">&times;</button>
+        <button type="button" class="topic-modal-close" id="closeMapsBtn" aria-label="Close Maps Selector">&times;</button>
       </div>
       <p class="maps-modal-addr">
         The Fuel Box, 14 A2, Masakalipalayam Road, Metha Layout, Peelamedu, Coimbatore &ndash; 641004
@@ -769,134 +1334,80 @@
     </div>
   </div>
 
-  <!-- Floating Quick-Launch Editor Button (for mobile & scrolled view) -->
-  <button type="button" class="editor-fab" id="editorFab" aria-label="Open Website Editor">
-    <span>&#9998;</span> Edit Website
-  </button>
-
-  <!-- In-Page Visual Editor App Drawer -->
-  <aside class="editor-drawer" id="editorDrawer" aria-label="FuelBox Visual Editor" aria-hidden="true">
-    <div class="editor-head">
+  <!-- Website & Text Color Editor Drawer -->
+  <aside class="color-editor-drawer" id="colorEditorDrawer" aria-label="Website and Text Color Editor" aria-hidden="true">
+    <div class="ced-head">
       <div>
-        <span class="editor-kicker">LIVE SITE STUDIO</span>
-        <h3>FuelBox Editor</h3>
+        <span class="coral-eyebrow">THEME CUSTOMIZER</span>
+        <h3>Website &amp; Text Colors</h3>
       </div>
-      <div class="editor-head-actions">
-        <span class="editor-save-pill" id="editorSaveStatus">Ready</span>
-        <button type="button" class="editor-close-btn" id="closeEditorBtn" aria-label="Close Editor">&times;</button>
+      <div class="ced-head-actions">
+        <span class="ced-save-pill" id="cedSaveStatus">Ready</span>
+        <button type="button" class="ced-close-btn" id="closeColorEditorBtn" aria-label="Close Color Editor">&times;</button>
       </div>
     </div>
 
-    <div class="editor-tabs" role="tablist">
-      <button type="button" class="editor-tab active" data-ed-tab="text">Text</button>
-      <button type="button" class="editor-tab" data-ed-tab="theme">Theme</button>
-      <button type="button" class="editor-tab" data-ed-tab="export">Save</button>
-    </div>
-
-    <div class="editor-body">
-      <!-- TAB 1: TEXT & CONTENT -->
-      <div class="editor-pane active" data-ed-pane="text">
-        <label class="editor-switch-row">
-          <div>
-            <strong>Click-to-Edit on Page</strong>
-            <small>Click any heading, text, or button on the site to edit directly</small>
-          </div>
-          <input type="checkbox" id="toggleInlineEdit" checked />
-        </label>
-
-        <div class="editor-field-group">
-          <label for="edEyebrow">Hero Eyebrow</label>
-          <input type="text" id="edEyebrow" />
-        </div>
-        <div class="editor-field-group">
-          <label for="edHero1">Hero Headline Line 1</label>
-          <input type="text" id="edHero1" />
-        </div>
-        <div class="editor-field-group">
-          <label for="edHero2">Hero Headline Line 2</label>
-          <input type="text" id="edHero2" />
-        </div>
-        <div class="editor-field-group">
-          <label for="edHero3">Hero Headline Accent Line</label>
-          <input type="text" id="edHero3" />
-        </div>
-        <div class="editor-field-group">
-          <label for="edHeroDesc">Hero Description</label>
-          <textarea id="edHeroDesc" rows="3"></textarea>
-        </div>
-        <div class="editor-field-group">
-          <label for="edHeroCta">Primary Button Text</label>
-          <input type="text" id="edHeroCta" />
+    <div class="ced-body">
+      <div class="ced-section">
+        <span class="ced-label">1-Click Theme Presets</span>
+        <div class="ced-preset-grid">
+          <button type="button" class="ced-preset-btn" data-color-preset="sage">Sage Mint</button>
+          <button type="button" class="ced-preset-btn" data-color-preset="cream">Warm Cream</button>
+          <button type="button" class="ced-preset-btn" data-color-preset="sky">Sky Mist</button>
+          <button type="button" class="ced-preset-btn" data-color-preset="sand">Soft Sand</button>
+          <button type="button" class="ced-preset-btn ced-preset-wide" data-color-preset="midnight">Midnight Dark</button>
         </div>
       </div>
 
-      <!-- TAB 2: THEME & COLORS -->
-      <div class="editor-pane" data-ed-pane="theme">
-        <div class="editor-presets">
-          <span class="editor-subhead">1-Click Palettes</span>
-          <div class="editor-preset-grid">
-            <button type="button" class="ed-preset-btn" data-theme-preset="sage">Sage Mint</button>
-            <button type="button" class="ed-preset-btn" data-theme-preset="cream">Warm Cream</button>
-            <button type="button" class="ed-preset-btn" data-theme-preset="sky">Sky Mist</button>
-            <button type="button" class="ed-preset-btn" data-theme-preset="sand">Soft Sand</button>
-          </div>
-        </div>
-
-        <span class="editor-subhead">Custom Colors</span>
-        <div class="editor-color-grid">
-          <label class="ed-color-item">
+      <div class="ced-section">
+        <span class="ced-label">Website Colors</span>
+        <div class="ced-color-grid">
+          <label class="ced-color-item">
             <span>Main Background</span>
-            <input type="color" data-css-var="--bg-sage" value="#e7efe1" />
+            <input type="color" data-theme-var="--bg-sage" value="#e7efe1" />
           </label>
-          <label class="ed-color-item">
+          <label class="ced-color-item">
             <span>Banner Shade</span>
-            <input type="color" data-css-var="--bg-sage-deep" value="#d8e4cf" />
+            <input type="color" data-theme-var="--bg-sage-deep" value="#d8e4cf" />
           </label>
-          <label class="ed-color-item">
+          <label class="ced-color-item">
             <span>Card Surface</span>
-            <input type="color" data-css-var="--bg-white" value="#ffffff" />
+            <input type="color" data-theme-var="--bg-white" value="#ffffff" />
           </label>
-          <label class="ed-color-item">
+          <label class="ced-color-item">
             <span>Primary Accent</span>
-            <input type="color" data-css-var="--coral" value="#ff5436" />
-          </label>
-          <label class="ed-color-item">
-            <span>Heading Text</span>
-            <input type="color" data-css-var="--text-dark" value="#1e2a22" />
-          </label>
-          <label class="ed-color-item">
-            <span>Muted Text</span>
-            <input type="color" data-css-var="--text-muted" value="#506055" />
+            <input type="color" data-theme-var="--coral" value="#1f4d36" />
           </label>
         </div>
       </div>
 
-      <!-- TAB 3: SAVE & EXPORT -->
-      <div class="editor-pane" data-ed-pane="export">
-        <p class="ed-export-note">
-          All text and color changes auto-save in your browser so reloading keeps your edits.
-          Export or download files anytime below.
-        </p>
-        <div class="ed-export-stack">
-          <button type="button" class="btn btn-coral btn-sm" id="edDownloadHtmlBtn">
-            Download Updated HTML
-          </button>
-          <button type="button" class="btn btn-dark-outline btn-sm" id="edExportJsonBtn">
-            Export Edits (.json)
-          </button>
-          <label class="btn btn-dark-outline btn-sm ed-import-label">
-            Import Edits (.json)
-            <input type="file" id="edImportJsonInput" accept="application/json" hidden />
+      <div class="ced-section">
+        <span class="ced-label">Text Colors</span>
+        <div class="ced-color-grid">
+          <label class="ced-color-item">
+            <span>Heading Text</span>
+            <input type="color" data-theme-var="--text-dark" value="#1e2a22" />
           </label>
-          <button type="button" class="btn-reset-filters" id="edResetAllBtn">
-            Reset Website to Defaults
-          </button>
+          <label class="ced-color-item">
+            <span>Body / Muted Text</span>
+            <input type="color" data-theme-var="--text-muted" value="#506055" />
+          </label>
+          <label class="ced-color-item ced-color-wide">
+            <span>Button Text Color</span>
+            <input type="color" data-theme-var="--text-on-coral" value="#ffffff" />
+          </label>
         </div>
+      </div>
+
+      <div class="ced-foot">
+        <p class="ced-note">Color changes apply live across every page and save automatically in your browser.</p>
+        <button type="button" class="btn btn-dark-outline btn-sm ced-reset-btn" id="cedResetBtn">
+          Reset Default Colors
+        </button>
       </div>
     </div>
   </aside>
 
   <script src="app.js"></script>
-  <script src="editor.js"></script>
 </body>
 </html>
