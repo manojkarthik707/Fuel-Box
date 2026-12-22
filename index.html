@@ -562,52 +562,52 @@
                   <svg viewBox="0 0 180 260" class="mannequin-svg" id="mannequinSvg" aria-hidden="true">
                     <defs>
                       <linearGradient id="mannequinGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#DCE7D4"/>
-                        <stop offset="100%" stop-color="#B9CCB0"/>
+                        <stop offset="0%" stop-color="var(--bmi-fill-top, #bbf7d0)"/>
+                        <stop offset="100%" stop-color="var(--bmi-fill-bottom, #4ade80)"/>
                       </linearGradient>
                       <linearGradient id="scalePadGrad" x1="0" y1="0" x2="1" y2="0">
-                        <stop offset="0%" stop-color="#D4E1CB"/>
-                        <stop offset="50%" stop-color="#E7EFE1"/>
-                        <stop offset="100%" stop-color="#D4E1CB"/>
+                        <stop offset="0%" stop-color="var(--bmi-scale-edge, #bbf7d0)"/>
+                        <stop offset="50%" stop-color="var(--bmi-scale-mid, #dcfce7)"/>
+                        <stop offset="100%" stop-color="var(--bmi-scale-edge, #bbf7d0)"/>
                       </linearGradient>
                     </defs>
 
                     <!-- Target Aura Ring -->
-                    <ellipse cx="90" cy="232" rx="68" ry="13" fill="rgba(31, 77, 54, 0.16)"/>
+                    <ellipse cx="90" cy="232" rx="68" ry="13" fill="var(--bmi-aura, rgba(34, 197, 94, 0.22))"/>
 
                     <!-- Weighing Scale Platform -->
-                    <rect x="20" y="220" width="140" height="25" rx="8" fill="url(#scalePadGrad)" stroke="#1f4d36" stroke-width="1.5"/>
-                    <rect x="36" y="225" width="108" height="15" rx="4" fill="#FFFFFF" stroke="#C3D3B8" stroke-width="1"/>
-                    <text x="90" y="235.5" text-anchor="middle" fill="#1f4d36" font-family="Outfit, sans-serif" font-size="8.8" font-weight="800" id="scaleLcdText">175 CM &bull; 68.5 KG</text>
+                    <rect x="20" y="220" width="140" height="25" rx="8" fill="url(#scalePadGrad)" stroke="var(--bmi-accent, #15803d)" stroke-width="1.5"/>
+                    <rect x="36" y="225" width="108" height="15" rx="4" fill="#FFFFFF" stroke="var(--bmi-frame-border, #C3D3B8)" stroke-width="1"/>
+                    <text x="90" y="235.5" text-anchor="middle" fill="var(--bmi-accent, #15803d)" font-family="Outfit, sans-serif" font-size="8.8" font-weight="800" id="scaleLcdText">175 CM &bull; 68.5 KG</text>
 
                     <!-- Standing Mannequin Scaled from Feet (y=220) -->
                     <g id="mannequinHeightGroup" transform="translate(90, 220) scale(1, 0.88)">
                       <g transform="translate(0, -210)">
                         <!-- Head Caliper Laser Line -->
-                        <line x1="-68" y1="10" x2="68" y2="10" stroke="#1f4d36" stroke-opacity="0.6" stroke-width="1.5" stroke-dasharray="4 3"/>
-                        <circle cx="-68" cy="10" r="2.8" fill="#1f4d36"/>
+                        <line x1="-68" y1="10" x2="68" y2="10" stroke="var(--bmi-accent, #15803d)" stroke-opacity="0.6" stroke-width="1.5" stroke-dasharray="4 3"/>
+                        <circle cx="-68" cy="10" r="2.8" fill="var(--bmi-accent, #15803d)"/>
 
                         <!-- Head & Neck -->
-                        <circle cx="0" cy="26" r="15" fill="url(#mannequinGrad)" stroke="#1f4d36" stroke-opacity="0.7" stroke-width="1.5"/>
-                        <rect x="-5" y="40" width="10" height="10" rx="4" fill="#C4D5BA"/>
+                        <circle cx="0" cy="26" r="15" fill="url(#mannequinGrad)" stroke="var(--bmi-accent, #15803d)" stroke-opacity="0.75" stroke-width="1.5"/>
+                        <rect x="-5" y="40" width="10" height="10" rx="4" fill="var(--bmi-fill-mid, #86efac)"/>
 
                         <!-- Arms -->
-                        <path id="mannequinLeftArm" d="M-24 54 C-34 62 -36 96 -34 126 C-33 132 -25 132 -24 125 L-21 76 Z" fill="url(#mannequinGrad)" stroke="#7C9482" stroke-width="1"/>
-                        <path id="mannequinRightArm" d="M24 54 C34 62 36 96 34 126 C33 132 25 132 24 125 L21 76 Z" fill="url(#mannequinGrad)" stroke="#7C9482" stroke-width="1"/>
+                        <path id="mannequinLeftArm" d="M-24 54 C-34 62 -36 96 -34 126 C-33 132 -25 132 -24 125 L-21 76 Z" fill="url(#mannequinGrad)" stroke="var(--bmi-stroke, #16a34a)" stroke-width="1"/>
+                        <path id="mannequinRightArm" d="M24 54 C34 62 36 96 34 126 C33 132 25 132 24 125 L21 76 Z" fill="url(#mannequinGrad)" stroke="var(--bmi-stroke, #16a34a)" stroke-width="1"/>
 
                         <!-- Torso -->
                         <g id="mannequinTorsoGroup">
-                          <path d="M-24 52 C-24 47 24 47 24 52 L20 118 C20 124 -20 124 -20 118 Z" fill="url(#mannequinGrad)" stroke="#1f4d36" stroke-opacity="0.7" stroke-width="1.5"/>
-                          <line x1="-13" y1="74" x2="13" y2="74" stroke="#1f4d36" stroke-opacity="0.45" stroke-width="1.5" stroke-linecap="round"/>
-                          <circle cx="0" cy="92" r="3" fill="#1f4d36" opacity="0.85"/>
+                          <path d="M-24 52 C-24 47 24 47 24 52 L20 118 C20 124 -20 124 -20 118 Z" fill="url(#mannequinGrad)" stroke="var(--bmi-accent, #15803d)" stroke-opacity="0.75" stroke-width="1.5"/>
+                          <line x1="-13" y1="74" x2="13" y2="74" stroke="var(--bmi-accent, #15803d)" stroke-opacity="0.5" stroke-width="1.5" stroke-linecap="round"/>
+                          <circle cx="0" cy="92" r="3" fill="var(--bmi-accent, #15803d)" opacity="0.85"/>
                         </g>
 
                         <!-- Pelvis & Standing Legs -->
-                        <path d="M-20 117 L20 117 L18 134 L-18 134 Z" fill="#C4D5BA" stroke="#7C9482" stroke-width="1"/>
-                        <path d="M-17 132 L-4 132 L-7 208 L-17 208 Z" fill="url(#mannequinGrad)" stroke="#7C9482" stroke-width="1"/>
-                        <ellipse cx="-12" cy="209" rx="9" ry="4" fill="#A6BC9B"/>
-                        <path d="M4 132 L17 132 L17 208 L7 208 Z" fill="url(#mannequinGrad)" stroke="#7C9482" stroke-width="1"/>
-                        <ellipse cx="12" cy="209" rx="9" ry="4" fill="#A6BC9B"/>
+                        <path d="M-20 117 L20 117 L18 134 L-18 134 Z" fill="var(--bmi-fill-mid, #86efac)" stroke="var(--bmi-stroke, #16a34a)" stroke-width="1"/>
+                        <path d="M-17 132 L-4 132 L-7 208 L-17 208 Z" fill="url(#mannequinGrad)" stroke="var(--bmi-stroke, #16a34a)" stroke-width="1"/>
+                        <ellipse cx="-12" cy="209" rx="9" ry="4" fill="var(--bmi-fill-foot, #22c55e)"/>
+                        <path d="M4 132 L17 132 L17 208 L7 208 Z" fill="url(#mannequinGrad)" stroke="var(--bmi-stroke, #16a34a)" stroke-width="1"/>
+                        <ellipse cx="12" cy="209" rx="9" ry="4" fill="var(--bmi-fill-foot, #22c55e)"/>
                       </g>
                     </g>
                   </svg>
@@ -759,7 +759,10 @@
                 </div>
               </div>
               <div class="benefit-right">
-                <img src="assets/meal-balanced.svg" alt="Recommended FuelBox meal" />
+                <img id="dietTargetImg" src="assets/meal-balanced.svg" alt="BMI-tailored nutrition meal target" />
+                <p class="benefit-img-desc" id="dietTargetDesc">
+                  Evenly balanced protein, slow-digesting carbs, and fiber to sustain daily energy and weight stability.
+                </p>
               </div>
             </div>
 

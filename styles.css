@@ -1488,6 +1488,58 @@ body.splash-revealing .page-portal {
   margin-bottom: 0.9rem;
 }
 
+.mannequin-weight-card[data-bmi-zone="under"] {
+  --bmi-frame-border: rgba(2, 132, 199, 0.35);
+  --bmi-fill-top: #bae6fd;
+  --bmi-fill-mid: #7dd3fc;
+  --bmi-fill-bottom: #38bdf8;
+  --bmi-fill-foot: #0ea5e9;
+  --bmi-stroke: #0284c7;
+  --bmi-accent: #0369a1;
+  --bmi-aura: rgba(56, 189, 248, 0.22);
+  --bmi-scale-edge: #bae6fd;
+  --bmi-scale-mid: #e0f2fe;
+}
+
+.mannequin-weight-card[data-bmi-zone="healthy"] {
+  --bmi-frame-border: rgba(21, 128, 61, 0.35);
+  --bmi-fill-top: #bbf7d0;
+  --bmi-fill-mid: #86efac;
+  --bmi-fill-bottom: #4ade80;
+  --bmi-fill-foot: #22c55e;
+  --bmi-stroke: #16a34a;
+  --bmi-accent: #15803d;
+  --bmi-aura: rgba(34, 197, 94, 0.2);
+  --bmi-scale-edge: #bbf7d0;
+  --bmi-scale-mid: #dcfce7;
+}
+
+.mannequin-weight-card[data-bmi-zone="over"] {
+  --bmi-frame-border: rgba(217, 119, 6, 0.38);
+  --bmi-fill-top: #fde68a;
+  --bmi-fill-mid: #fcd34d;
+  --bmi-fill-bottom: #fbbf24;
+  --bmi-fill-foot: #f59e0b;
+  --bmi-stroke: #d97706;
+  --bmi-accent: #b45309;
+  --bmi-aura: rgba(245, 158, 11, 0.22);
+  --bmi-scale-edge: #fde68a;
+  --bmi-scale-mid: #fef3c7;
+}
+
+.mannequin-weight-card[data-bmi-zone="obese"] {
+  --bmi-frame-border: rgba(220, 38, 38, 0.38);
+  --bmi-fill-top: #fecaca;
+  --bmi-fill-mid: #fca5a5;
+  --bmi-fill-bottom: #f87171;
+  --bmi-fill-foot: #ef4444;
+  --bmi-stroke: #dc2626;
+  --bmi-accent: #b91c1c;
+  --bmi-aura: rgba(239, 68, 68, 0.22);
+  --bmi-scale-edge: #fecaca;
+  --bmi-scale-mid: #fee2e2;
+}
+
 .mannequin-weight-card label {
   display: block;
   font-size: 0.85rem;
@@ -1575,13 +1627,26 @@ body.splash-revealing .page-portal {
   transition: transform 0.2s ease;
 }
 
+.mannequin-svg path,
+.mannequin-svg circle,
+.mannequin-svg rect,
+.mannequin-svg ellipse,
+.mannequin-svg line,
+.mannequin-svg text {
+  transition: fill 0.25s ease, stroke 0.25s ease;
+}
+
 .mannequin-status-caption {
-  margin-top: 0.2rem;
+  margin-top: 0.28rem;
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--coral);
+  color: var(--bmi-accent, var(--coral));
+  background: var(--bmi-scale-mid, transparent);
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-pill);
+  transition: color 0.25s ease, background-color 0.25s ease;
 }
 
 /* Interactive Vertical Rulers */
@@ -2030,10 +2095,25 @@ body.splash-revealing .page-portal {
   border-radius: var(--radius-pill);
 }
 
+.benefit-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 .benefit-right img {
   width: 100%;
   border-radius: 16px;
   border: 2px solid rgba(255, 255, 255, 0.45);
+}
+
+.benefit-img-desc {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.4;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.94);
 }
 
 /* ---------------- Page Views (Multi-Page SPA) ---------------- */
