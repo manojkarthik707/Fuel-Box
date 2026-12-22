@@ -1153,7 +1153,7 @@
 
   // ---------------- Multi-Page View Router ----------------
   const pageViews = document.querySelectorAll(".page-view");
-  const validViews = new Set(["home", "menu", "calculator", "plans", "about"]);
+  const validViews = new Set(["home", "menu", "calculator", "plans", "gym-partners", "about"]);
 
   function showPageView(viewName, opts = {}) {
     const targetView = validViews.has(viewName) ? viewName : "home";
@@ -1725,6 +1725,10 @@
     }
     if (raw === "architecture") {
       showPageView("about", { updateHash: false, scrollTop: false });
+      return;
+    }
+    if (raw.startsWith("gym-partners/")) {
+      showPageView("gym-partners", { updateHash: false, scrollTop: false });
       return;
     }
     if (validViews.has(raw)) {
