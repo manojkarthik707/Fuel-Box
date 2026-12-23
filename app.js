@@ -150,6 +150,7 @@
     weightMinusBtn: document.getElementById("weightMinusBtn"),
     weightPlusBtn: document.getElementById("weightPlusBtn"),
     scaleLcdText: document.getElementById("scaleLcdText"),
+    mannequinStation: document.getElementById("mannequinStation"),
     mannequinTorsoGroup: document.getElementById("mannequinTorsoGroup"),
     mannequinLeftArm: document.getElementById("mannequinLeftArm"),
     mannequinRightArm: document.getElementById("mannequinRightArm"),
@@ -172,6 +173,8 @@
     outCarbs: document.getElementById("outCarbs"),
     outFats: document.getElementById("outFats"),
     outWater: document.getElementById("outWater"),
+    dietTargetImg: document.getElementById("dietTargetImg"),
+    dietTargetDesc: document.getElementById("dietTargetDesc"),
   };
 
   function clamp(val, min, max) {
@@ -317,10 +320,58 @@
     els.mannequinLeftArm.setAttribute("transform", `translate(${(-armShift).toFixed(1)}, 0)`);
     els.mannequinRightArm.setAttribute("transform", `translate(${armShift.toFixed(1)}, 0)`);
 
-    if (bmi < 18.5) els.mannequinCaption.textContent = "Lean Frame";
-    else if (bmi < 25) els.mannequinCaption.textContent = "Balanced Frame";
-    else if (bmi < 30) els.mannequinCaption.textContent = "Broad Frame";
-    else els.mannequinCaption.textContent = "Full Frame";
+    let zone = "healthy";
+    let caption = "Balanced Frame";
+    if (bmi < 18.5) {
+      zone = "under";
+      caption = "Lean Frame";
+    } else if (bmi < 25) {
+      zone = "healthy";
+      caption = "Balanced Frame";
+    } else if (bmi < 30) {
+      zone = "over";
+      caption = "Broad Frame";
+    } else {
+      zone = "obese";
+      caption = "Full Frame";
+    }
+
+    const dietTargetMap = {
+      under: {
+        img: "assets/meal-protein.svg",
+        alt: "Calorie-dense high-protein meal target for weight gain",
+        desc: "Calorie-dense portions rich in protein, healthy fats, and complex carbs to support steady mass gain.",
+      },
+      healthy: {
+        img: "assets/meal-balanced.svg",
+        alt: "Balanced macronutrient meal target for weight maintenance",
+        desc: "Evenly balanced protein, slow-digesting carbs, and fiber to sustain daily energy and weight stability.",
+      },
+      over: {
+        img: "assets/meal-wrap.svg",
+        alt: "Portion-controlled high-protein meal target for fat reduction",
+        desc: "Protein-forward, moderate-carb nutrition designed to keep fullness high during steady fat reduction.",
+      },
+      obese: {
+        img: "assets/meal-deficit.svg",
+        alt: "High-volume fiber and lean protein target for calorie deficit",
+        desc: "High-volume fiber paired with concentrated lean protein to control appetite in a structured calorie deficit.",
+      },
+    };
+
+    const targetVisual = dietTargetMap[zone] || dietTargetMap.healthy;
+    if (els.dietTargetImg) {
+      els.dietTargetImg.src = targetVisual.img;
+      els.dietTargetImg.alt = targetVisual.alt;
+    }
+    if (els.dietTargetDesc) {
+      els.dietTargetDesc.textContent = targetVisual.desc;
+    }
+
+    els.mannequinCaption.textContent = caption;
+    if (els.mannequinStation) {
+      els.mannequinStation.dataset.bmiZone = zone;
+    }
   }
 
   function syncMetricInputs() {
